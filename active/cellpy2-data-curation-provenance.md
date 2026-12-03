@@ -14,6 +14,14 @@ data". Related: [#164](https://github.com/jepegit/cellpy/issues/164) (`c.update(
 > so "pristine raw" = *post-rebase* raw; it is **not** the first cleaning-recipe step.
 > Registered as Δ8 in the architecture plan §7. Confirm when this design is scheduled.
 
+> **Note (2026-12-03):** Epic L (`c.update()`), the prerequisite in the status line, shipped in
+> v2.1.5.post7. This design is Stage 6 Epic C (draft, not confirmed). Two unreleased #1226
+> options bear on "pristine raw" in §4 and need a classification here when C is scheduled:
+> `passthrough_columns=[]` drops unmapped vendor columns at ingestion, so the stored `raw` is
+> a projection of the file; and `load_raw=False` gives a cell with steps and summary but no raw
+> rows, so a recipe cannot be replayed on it. Stage 6 proposes recording both in the v10
+> metadata (F3).
+
 ## 1. Goal
 
 Let a user clean / interpolate / downsample a cell **without destroying the pristine raw

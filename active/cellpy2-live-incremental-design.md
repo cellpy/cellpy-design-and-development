@@ -1,6 +1,9 @@
 # Live / incremental refresh — design (C2, #164) → 2.2
 
-Status: **design only** (2026-07-27; **substrate re-checked 2026-09-08**, see §2a). Deferred out of 2.1 execution; targets **2.2**.
+Status: **executed** — Stage 5 Epic L shipped in cellpy **v2.1.5.post7** (2026-10-03; L6 oracle
+in v2.1.5), see §9. Design written 2026-07-27, substrate re-checked 2026-09-08 (§2a). Kept in
+`active/` because two open items extend it: the proposed Stage 6 P0 chunked-read protocol
+(§9) and `pec_csv`, which has no `load_since`.
 Owning issue: [#164](https://github.com/jepegit/cellpy/issues/164) "Allow for `c.update()`".
 Context: [utils plan wave 4 / G10](../archive/redesigns/cellpy2-utils-migration-plan.md), architecture
 plan [§5.6](../roadmap/cellpy2-architecture-plan.md) (the optional `SupportsIncrementalLoad`
@@ -158,3 +161,24 @@ multiple cellpy loaders, file-format persistence) with a real correctness
 surface (overlap trimming, marker persistence, test-end detection). It does not
 gate any 2.1 deliverable and is safely additive later. 2.1 closes Epic C with
 C1 (`ocv_rlx`) done and C2 captured here as a ready-to-execute 2.2 design.
+
+## 9. Executed (status 2026-12-03)
+
+All six work items in §7 shipped (Stage 5 Epic L): #778 → #1016 (v2.1.5); #779 → #1100,
+#780 → #1101, #164 → #1102, #781 → #1103, #782 → #1104 (all v2.1.5.post7). cellpy's design notes
+for the shipped protocol: `.issueflows/04-designs-and-guides/incremental-load-protocol.md` in
+jepegit/cellpy. `load_since` exists for `arbin_res`, `arbin_sql`, `neware_txt` and `maccor_txt`;
+every other loader falls back to a full reload in `c.update()`.
+
+Open items that touch this design:
+
+- **Chunked reads (#1226 Phase B, unreleased).** `pec_csv.ChunkedRead` reads one big export in
+  cycle-aligned row chunks for `readers/streaming.py`. It is a second partial-read mechanism
+  beside `load_since`, not a protocol (architecture plan §5.6). Proposed, not confirmed:
+  Stage 6 **P0** turns it into an optional loader protocol next to `SupportsIncrementalLoad`
+  and decides whether `pec_csv` also gets `load_since`
+  ([stage6 §3](../roadmap/stages/stage6-github-issues.md#3-epic-p--loader-shell-retirement-cellpy-only)).
+- **Multi-file cells.** `c.update()` on a cell whose last raw file grew is not handled yet
+  (#1226 tail); `append_raw` covers new files, not a grown one.
+
+Move this plan to `archive/` once those two items have homes of their own.

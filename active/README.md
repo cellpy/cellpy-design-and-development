@@ -6,6 +6,6 @@ its row from [`../CURRENT.md`](../CURRENT.md).
 
 | Document | Status |
 |---|---|
-| [cellpy2-live-incremental-design.md](cellpy2-live-incremental-design.md) | Stage 5 Epic L (2.2) — not started |
-| [cellpy2-metadata-source-integration.md](cellpy2-metadata-source-integration.md) | Stage 5 / #784 on `v.2.2` — design ready |
-| [cellpy2-data-curation-provenance.md](cellpy2-data-curation-provenance.md) | Design-only, post-2.2 (#206) |
+| [cellpy2-live-incremental-design.md](cellpy2-live-incremental-design.md) | Stage 5 Epic L — ✅ executed (v2.1.5.post7); kept for the proposed Stage 6 P0 and `pec_csv` follow-ups (§9) |
+| [cellpy2-metadata-source-integration.md](cellpy2-metadata-source-integration.md) | Stage 5 / #784 — read path ✅ shipped (v2.1.5.post7); M3 push open (Stage 6) |
+| [cellpy2-data-curation-provenance.md](cellpy2-data-curation-provenance.md) | Design-only (#206) — Stage 6 Epic C (draft) |
