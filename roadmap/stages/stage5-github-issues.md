@@ -385,12 +385,12 @@ with it. §1–§12 stay as written; this section records where things actually 
 | L4 `live.poll()`, `processor.py` removed | #781 | ✅ | #1103 → v2.1.5.post7 |
 | L5 `Batch.refresh()` / `update(live=True)` / `poll()` | #782 | ✅ | #1104 → v2.1.5.post7 |
 | M0 `BatBaseClient` | connectors#1 | ✅ | connectors#8 (2026-09-26) |
-| M1 `MetadataSource` + resolver hook | #784 | ✅ | #1106 → v2.1.5.post7. `CellMeta.uuid` merged in core (core#152) but **unreleased** — the cellpy pin (0.2.6) does not have it |
+| M1 `MetadataSource` + resolver hook | #784 | ✅ | #1106 → v2.1.5.post7. `CellMeta.uuid` (core#152) released in **cellpycore 0.2.7** (2026-12-03); cellpy master pins it (#1242), not yet in a cellpy release |
 | M2 BatBase adapter | connectors#2 | ✅ | connectors#9 (2026-09-26); connectors#11 (`files[]` → `FileRef`) closed 2026-11-29 |
 | *(Stage 6 M4, pulled forward)* file pointers | #1107, #1124 | ✅ | #1119, #1126 → v2.1.5.post7 |
 | S1 IR at step ends | #313 | ⬜ | no PR; core-first |
 | S2 CCCV split | #312 | ⬜ | no PR; core-first |
-| S3 discharge-first cycles | #359 | 🟡 core half only | core#153 `renumber_cycles` / `StepDirection` merged 2026-10-01, **unreleased**; no cellpy surface |
+| S3 discharge-first cycles | #359 | 🟡 **implemented, PR [#1244](https://github.com/jepegit/cellpy/pull/1244) pending merge** | Core half: core#153 `renumber_cycles` / `StepDirection`, released in cellpycore 0.2.7 (2026-12-03), pinned on master by #1242. cellpy half: #1244 (open, CI green) adds opt-in `CellpyCell.cycle_opening`, default off. See §13.6 |
 | S4 RPT filters | #888 | ⬜ | no PR |
 | I1 Biologic mpr v3 | #270 | ⬜ | |
 | I2 csv support | #338 | ⬜ | |
@@ -402,7 +402,7 @@ with it. §1–§12 stay as written; this section records where things actually 
 | *(add)* initial-OCV batch plot | #352 | ⬜ | |
 | Tracking | #783 | open | body last updated 2026-10-01 (progress note 2026-09-26) |
 
-Totals: L 6/6, M read path 3/3 (+M4), S 0/4 (S3 half), I 1/5, R 0/2 (R2 half), #352 open.
+Totals: L 6/6, M read path 3/3 (+M4), S 0/4 (S3 implemented, PR pending), I 1/5, R 0/2 (R2 half), #352 open.
 
 ### 13.2 Divergence: features shipped as patches
 
@@ -485,10 +485,55 @@ in the cell-file metadata is proposed for v10 (stage6 F3).
 
 Mirrors the list in [`CURRENT.md`](../../CURRENT.md#open-decisions-for-january-maintainer).
 
-- **J1** Release cellpycore 0.2.7 (core#152 `CellMeta.uuid`, core#153 S3 renumbering) and re-pin.
+- ~~**J1** Release cellpycore 0.2.7 (core#152 `CellMeta.uuid`, core#153 S3 renumbering) and re-pin.~~
+  ✅ Done 2026-12-03: core v0.2.7 released; cellpy master pinned by #1242 (conda envs: #1243 open).
 - **J2** Version of the next cellpy release: `2.2.0` or another `2.1.x`.
 - **J3** Carry-over per open `v.2.2` item (stage6 H4): #313 #312 #359 #888 #270 #338 #306
   #827 #687 #691 #352. Nothing rolls silently.
 - **J4** Δ9 (#1149) / Δ10 (#1131) verdicts.
 - **J5** Confirm Stage 6, with or without P0 and the X1 amendment.
 - **J6** `max_raw_files_to_merge` default.
+
+### 13.6 S3 discharge-first renumbering (`cycle_opening`, 2026-12-03)
+
+[jepegit/cellpy#1244](https://github.com/jepegit/cellpy/pull/1244) (open, CI green, not merged;
+resolves #359) wires core's `renumber_cycles` / `StepDirection` (core#153, cellpycore 0.2.7)
+into loading, step-table and summary building. Design note in cellpy:
+`.issueflows/04-designs-and-guides/cycle-opening.md`.
+
+```python
+c = cellpy.get("commercial_cell.res", cycle_mode="full_cell", cycle_opening="charge")
+```
+
+Decisions taken in the PR (hands-off; to be checked at review):
+
+1. **A separate `cycle_opening` axis, not a new `cycle_mode` spelling.** `cycle_mode` is a
+   free string read in many places (core `TestMode`, ICA direction labels, plotting,
+   `capacity_curves`). Polarity (`cycle_mode` / `TestMode`) and ordering (`cycle_opening` /
+   `StepDirection`) stay two axes, as in core. Values: `None` (default, the tester's
+   counter), `"charge"`, `"discharge"`.
+2. **Stored on cellpy's `Data`**, as a top-level v9 `meta.json` key written only when set —
+   not on `CellpyMetaIndividualTest`, which would break core's pinned legacy field list.
+   Existing files and goldens are unchanged; legacy HDF5 does not store it.
+3. **One value per cell**; on a merged multi-test cell it applies to every test.
+4. **CE of a lone leading discharge stays `inf`** (core's documented value).
+5. **A test with no charge or discharge steps folds into one cycle** when set.
+6. **No comparator exception.** The default is off, so no golden or parity number changes.
+   This replaces §8 constraint 2's plan (S3 as a default convention change with a
+   comparator exception): S3 shipped as an opt-in instead. Registered as **Δ11** in
+   [architecture plan §7](../cellpy2-architecture-plan.md#7-known-behavior-deltas-103--10420--the-delta-register).
+
+Behaviour on the other paths: `update()` does a full reload when set; `append_raw()` rebuilds
+from the whole raw; `get("x.cellpy", cycle_opening=...)` rebuilds when the value differs from
+the stored one and raises with `load_raw=False`; streaming continuation and `chunk_rows` builds
+raise `ValueError` (campaign mode works per file); `batch.load(..., cycle_opening=)` forwards it
+to every cell.
+
+**Follow-up candidates** (out of scope in #1244; not scheduled, not milestoned):
+
+- a per-cell journal column (`CellSpec.cycle_opening`), so a batch can mix half and full cells;
+- a `config.reader.cycle_opening` default;
+- `cycle_opening` support in streaming continuation builds (today they raise, because the
+  streaming fold holds only the raw tail; §13.3/§13.4 debt applies).
+
+When #1244 merges (#359 closes with it): tick S3 on #783 and mark S3 ✅ in §13.1.

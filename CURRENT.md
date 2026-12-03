@@ -1,14 +1,14 @@
 # Current work
 
 **Start here** for what the ecosystem is actively planning or executing.
-**Status sync:** 2026-12-03 (previous: 2026-09-08).
+**Status sync:** 2026-12-03, evening update for cellpycore 0.2.7 and S3 (previous: 2026-09-08).
 
 | | |
 |---|---|
 | **Stage** | **5 — cellpy 2.2** — 🟡 **partly done, never tagged** ([stage5 §13](roadmap/stages/stage5-github-issues.md#13-revision-2026-12-03--stage-5-shipped-as-patches-22-never-tagged)). Epics L, M (read path) and I4 are done; S, R and most of I are open |
 | **Tracking** | [jepegit/cellpy#783](https://github.com/jepegit/cellpy/issues/783) (last updated 2026-10-01) · milestone `v.2.2` (**12 open / 8 closed**) · label `cellpy2-stage5` |
-| **Latest cellpy** | **[v2.1.6](https://github.com/jepegit/cellpy/releases/tag/v2.1.6)** (2026-11-29) on **`cellpycore==0.2.6`** ([released](https://github.com/cellpy/cellpy-core/releases/tag/v0.2.6) 2026-09-08). Master is ahead of v2.1.6 by the unreleased #1226 large-raw stack and #1222 / #1223 / #1225 |
-| **cellpycore** | `main` is ahead of 0.2.6 by **core#152** (`CellMeta.uuid`) and **core#153** (discharge-first `renumber_cycles`, the core half of S3), both unreleased |
+| **Latest cellpy** | **[v2.1.6](https://github.com/jepegit/cellpy/releases/tag/v2.1.6)** (2026-11-29) on **`cellpycore==0.2.6`**. Master is ahead of v2.1.6 by the unreleased #1226 large-raw stack, #1222 / #1223 / #1225, and the **`cellpycore==0.2.7` pin** ([#1242](https://github.com/jepegit/cellpy/pull/1242); conda-env pin [#1243](https://github.com/jepegit/cellpy/pull/1243) open) |
+| **cellpycore** | **[v0.2.7](https://github.com/cellpy/cellpy-core/releases/tag/v0.2.7)** released 2026-12-03 with **core#152** (`CellMeta.uuid`) and **core#153** (discharge-first `renumber_cycles`, the core half of S3) |
 | **Next stage** | **6 — cellpy 2.3** — 🟠 **draft, not confirmed** ([stage6](roadmap/stages/stage6-github-issues.md)); decisions in its §9 |
 | **Coordinator** | [roadmap/cellpy2-architecture-plan.md](roadmap/cellpy2-architecture-plan.md) (Stage table) |
 | **Issue set** | [roadmap/stages/stage5-github-issues.md](roadmap/stages/stage5-github-issues.md) |
@@ -29,9 +29,9 @@ None of these is decided here. They are listed so the January review can take th
 
 | # | Decision | Context |
 |---|---|---|
-| J1 | **Release cellpycore 0.2.7** (core#152 + core#153) and re-pin cellpy per `v2-cellpycore-pin-gate.md` | Unblocks S3 (#359) and `CellMeta.uuid` in the BatBase adapter |
+| J1 | ~~Release cellpycore 0.2.7 and re-pin cellpy~~ — ✅ **done 2026-12-03**: core v0.2.7 released, cellpy master pinned by #1242 (conda envs: #1243 open) | Unblocked S3 (#359, now PR #1244) and `CellMeta.uuid` in the BatBase adapter |
 | J2 | **Version of the next cellpy release**: `2.2.0`, or another `2.1.x` patch | Master already carries new public API (#1226 stack, #1222 URI map). Stage 5 decision #6 says that is a 2.2 |
-| J3 | **Stage 5 carry-over** for each open `v.2.2` item (stage6 H4): move to `v.2.3`, keep for `v.2.2.x`, or close | Open: #313 #312 #359 #888 · #270 #338 #306 #827 · #687 #691 · #352 · tracker #783 |
+| J3 | **Stage 5 carry-over** for each open `v.2.2` item (stage6 H4): move to `v.2.3`, keep for `v.2.2.x`, or close | Open: #313 #312 #359 (PR #1244 pending merge) #888 · #270 #338 #306 #827 · #687 #691 · #352 · tracker #783 |
 | J4 | **Δ verdicts** for the number-changing patch fixes #1149 (ndax milli-units) and #1131 (nominal-capacity unit row) | Candidates Δ9 / Δ10 in [architecture plan §7](roadmap/cellpy2-architecture-plan.md#7-known-behavior-deltas-103--10420--the-delta-register); decision #11 wants a Δ-row for these |
 | J5 | **Confirm Stage 6** (stage6 §9 decisions 1–6) and whether to add the proposed **P0** "chunked read as an optional loader protocol" (§9 decision 7) and the X1 amendment | See "Known debt" below |
 | J6 | **`max_raw_files_to_merge` default** (20) for in-memory multi-file `get` | #1226 tail; the error already points at `build_cellpy_file` |
@@ -66,11 +66,16 @@ Status as of 2026-12-03, checked against GitHub and the release tags.
 |---|---|---|---|
 | **L** Live / incremental | #778 · #779 · #780 · #164 · #781 · #782 | ✅ all six (v2.1.5 / v2.1.5.post7) | [active/cellpy2-live-incremental-design.md](active/cellpy2-live-incremental-design.md) executed. `pec_csv` has no `load_since`, so `c.update()` on a PEC cell always does a full reload |
 | **M** External metadata (read path) | #784 (M1) · connectors#8 (M0) · connectors#9 (M2) | ✅ (v2.1.5.post7) | M4 (#1107) and #1124 pulled forward from Stage 6 and shipped. connectors#11 (`files[]` → `FileRef`) closed 2026-11-29. M3 push still Stage 6 |
-| **S** Step/summary science | #313 (S1) · #312 (S2) · #359 (S3) · #888 (S4) | ⬜ 0 / 4 | S3's core half is merged (core#153) but unreleased → needs J1 |
+| **S** Step/summary science | #313 (S1) · #312 (S2) · #359 (S3) · #888 (S4) | ⬜ 0 / 4 done · S3 🟡 **implemented, PR [#1244](https://github.com/jepegit/cellpy/pull/1244) pending merge** | S3: opt-in `CellpyCell.cycle_opening` (`None` / `"charge"` / `"discharge"`), default off, so no parity delta (Δ11). Follow-up candidates below |
 | **I** Instruments / IO | #270 (I1) · #338 (I2) · #306 (I3) · #761 (I4) · #827 (I5) | 🟡 1 / 5 (#761 ✅) | #827 (PEC multi-cell) now collides with the new chunked-read code in `pec_csv.py` |
 | **R** Remote / discovery | #687 (R1) · #691 (R2) | 🟡 R2 half done (#900); R1 untouched | unchanged since 2026-09-08 |
 | *(opportunistic)* | #352 initial-OCV batch plot | ⬜ | on `v.2.2` |
 | *(out of band)* | **#1226** large raw files | 🟡 closed on GitHub, partly solved in cellpy's issue-flow | Not in any plan until this sync; recorded in [stage5 §13.3](roadmap/stages/stage5-github-issues.md#133-1226-large-raw-files-out-of-band-epic-i-work). Tail: connectors switch to `build_cellpy_file`, the 90-file `cellpy-pec-fixtures` run, J6 |
+
+**S3 follow-up candidates** (not scheduled; listed as out of scope in PR #1244, detail in
+[stage5 §13.6](roadmap/stages/stage5-github-issues.md#136-s3-discharge-first-renumbering-cycle_opening-2026-12-03)):
+a per-cell journal column (`CellSpec.cycle_opening`); a `config.reader.cycle_opening` default;
+`cycle_opening` support in streaming continuation (and `chunk_rows`) builds.
 
 ## Known debt (new since 2026-09-08)
 

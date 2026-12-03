@@ -182,8 +182,9 @@ cellpy/cellpy-connectors#11 closed 2026-11-29; connectors-side BatBase processin
 landed in November (connectors#15, #18, #20, #22, #23, #25; not checked against M3's scope
 here). Outside this draft and before confirmation: `checkup_readings` (jepegit/cellpy#1221,
 v2.1.6), which its PR calls the "results half" of M3, and the URI map for stored file pointers
-(jepegit/cellpy#1222 → #1232, unreleased). `CellMeta.uuid` (core#152) is still unreleased in
-core, so the adapter cannot set it on the 0.2.6 pin. M3 **push** is still open.
+(jepegit/cellpy#1222 → #1232, unreleased). `CellMeta.uuid` (core#152) shipped in
+cellpycore 0.2.7 (2026-12-03) and cellpy master pins it (#1242), so the adapter can set it once a
+cellpy release carries the pin. M3 **push** is still open.
 
 Fastest "try it" order: **M0 → explore endpoints from the CLI → M1 ∥ M2**. M0 needs no
 cellpy release; M1 is the only cellpy-side change and is additive.
