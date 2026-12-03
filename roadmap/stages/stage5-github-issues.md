@@ -1,11 +1,12 @@
 # Stage 5 — cellpy 2.2 scope plan (issue set)
 
-**Date:** 2026-07-28 (issue set cut 2026-07-29) · **Status sync:** 2026-09-08 ·
-**Status:** 🟡 **issue set cut; execution not started** (0 Stage 5 epic issues closed) —
-**revised 2026-09-08 (§11)** against five weeks of `v2.1.x` patch work.
-Tracking [#783](https://github.com/jepegit/cellpy/issues/783); scope decisions in §9, revision in §11.
-2.1 shipped (v2.1.0 + post1); reactive patch stream closed out with **v2.1.4** (2026-09-08,
-on **`cellpycore==0.2.5`**) — patch line empty, see §10.
+**Date:** 2026-07-28 (issue set cut 2026-07-29) · **Status sync:** 2026-12-03 ·
+**Status:** 🟡 **partly done, never tagged** — milestone `v.2.2` 8 closed / 12 open. Epic L,
+the Epic M read path and I4 shipped inside the `v2.1.x` patch line (v2.1.5 / v2.1.5.post7),
+not as a 2.2 release; S, R and I1–I3/I5 are open. **Latest revision: §13 (2026-12-03).**
+Earlier revisions: §11 (2026-09-08), §12 (2026-09-26).
+Tracking [#783](https://github.com/jepegit/cellpy/issues/783); scope decisions in §9.
+Latest cellpy **v2.1.6** (2026-11-29) on **`cellpycore==0.2.6`**.
 
 **Created issue map (2026-07-29):** tracking **#783** · label `cellpy2-stage5` · milestone
 `v.2.2`. **L** L1–L6 → #779/#780/**#164 (L3)**/#781/#782/#778 · **S** S1–S3 → #313/#312/#359 ·
@@ -224,6 +225,9 @@ architecture dashboard. SPEED-30 and GITT/PITT open the 2.3 planning.
 
 ## 10. Progress (updated 2026-09-08)
 
+> **Superseded by [§13.1](#131-progress-per-item-2026-12-03)** (2026-12-03). Kept as the
+> pre-execution snapshot.
+
 | Epic / item | Status | Evidence |
 |---|---|---|
 | **L** Live / incremental (#778→#164→#782) | ⬜ not started — **prerequisites moved** (§11.1) | all open; no open PRs. `live.py` still the 10-line stub, `processor.py` still 57-line scratch; `batch_core.py` deleted (L4 lstrip item gone) |
@@ -360,3 +364,131 @@ GitHub housekeeping ✅ done 2026-09-08: #783 body carries the S4/I5 lines + pro
   retirement, #206 phase 1, v1.x-sunset preparation).
 - Orchestration note: every Stage 5 L issue was `yolo: no`, so `/iflow-drive` halted at #779
   and the epic was run by hand — jepegit/issue-flow#386.
+
+## 13. Revision 2026-12-03 — Stage 5 shipped as patches, 2.2 never tagged
+
+Checked against jepegit/cellpy `master` @ `ce5f9eb6`, cellpy/cellpy-core `main` @ `6feca37`,
+the release tags, and milestone `v.2.2` (8 closed / 12 open). Source review:
+`cellpy2-plan-review.md` (2026-12-03, Project store), corrected here where the tags disagree
+with it. §1–§12 stay as written; this section records where things actually stand.
+
+### 13.1 Progress per item (2026-12-03)
+
+✅ done · 🟡 partly done · ⬜ open. "Shipped in" is the first tag that contains the merge.
+
+| Item | Issue | Status | Evidence |
+|---|---|---|---|
+| L6 golden equality oracle | #778 | ✅ | #1016 → v2.1.5 |
+| L1 `SupportsIncrementalLoad` | #779 | ✅ | #1100 → v2.1.5.post7 |
+| L2 `load_since` (arbin_res, arbin_sql, neware_txt, maccor_txt) | #780 | ✅ | #1101 → v2.1.5.post7. `pec_csv` has no `load_since` (full-reload fallback) |
+| L3 `c.update()` | #164 | ✅ | #1102 → v2.1.5.post7 |
+| L4 `live.poll()`, `processor.py` removed | #781 | ✅ | #1103 → v2.1.5.post7 |
+| L5 `Batch.refresh()` / `update(live=True)` / `poll()` | #782 | ✅ | #1104 → v2.1.5.post7 |
+| M0 `BatBaseClient` | connectors#1 | ✅ | connectors#8 (2026-09-26) |
+| M1 `MetadataSource` + resolver hook | #784 | ✅ | #1106 → v2.1.5.post7. `CellMeta.uuid` merged in core (core#152) but **unreleased** — the cellpy pin (0.2.6) does not have it |
+| M2 BatBase adapter | connectors#2 | ✅ | connectors#9 (2026-09-26); connectors#11 (`files[]` → `FileRef`) closed 2026-11-29 |
+| *(Stage 6 M4, pulled forward)* file pointers | #1107, #1124 | ✅ | #1119, #1126 → v2.1.5.post7 |
+| S1 IR at step ends | #313 | ⬜ | no PR; core-first |
+| S2 CCCV split | #312 | ⬜ | no PR; core-first |
+| S3 discharge-first cycles | #359 | 🟡 core half only | core#153 `renumber_cycles` / `StepDirection` merged 2026-10-01, **unreleased**; no cellpy surface |
+| S4 RPT filters | #888 | ⬜ | no PR |
+| I1 Biologic mpr v3 | #270 | ⬜ | |
+| I2 csv support | #338 | ⬜ | |
+| I3 Arbin-db exporter | #306 | ⬜ | |
+| I4 declared-but-absent column | #761 | ✅ | #1049 → v2.1.5.post2 |
+| I5 PEC multi-cell | #827 | ⬜ | now overlaps the chunked-read code in `pec_csv.py` (§13.4) |
+| R1 scp SSH-alias | #687 | ⬜ | untouched |
+| R2 project-scoped discovery | #691 | 🟡 | exact-join half via #900 (v2.1.3); fuzzy hints remain |
+| *(add)* initial-OCV batch plot | #352 | ⬜ | |
+| Tracking | #783 | open | body last updated 2026-10-01 (progress note 2026-09-26) |
+
+Totals: L 6/6, M read path 3/3 (+M4), S 0/4 (S3 half), I 1/5, R 0/2 (R2 half), #352 open.
+
+### 13.2 Divergence: features shipped as patches
+
+Decision #6 says bugs go out as `v2.1.x` patches and features join 2.2. Since 2.1.4, the
+patch line has shipped 13 releases (`v2.1.5`, `.post1`–`.post11`, `v2.1.6`) and they carried
+most of the Stage 5 features:
+
+- **v2.1.5.post7 (2026-10-03)** shipped Epic L (`c.update()`, `live.poll()`, batch live
+  refresh), the Epic M read path (`MetadataSource`) and Stage 6's M4 file pointers.
+- Smaller features in later patches: Neware aux channels (#1184, post11), `save_bundle`
+  `.cfz` (#1177, post11), `checkup_readings` (#1221, v2.1.6).
+- **Not yet released:** the whole #1226 large-raw API (§13.3) and the URI map (#1222) sit on
+  master after v2.1.6. Whatever version the next release gets, it will carry new public API.
+
+The result: 2.2 was never tagged, although its flagship (L) and the maintainer's priority (M)
+are done, and the version number no longer tells users which API exists. Decision #6 itself
+is **not** changed here. Whether to tag 2.2.0 next, and with which carry-overs, is open
+decision **J2/J3** (§13.5).
+
+Decision #11 (a Δ-row for any patch fix that changes 1.x-visible numbers) has not been applied
+since 2.1.4. Two candidates: **#1149** (v2.1.5.post8: Neware `.ndax` current and capacity are
+taken as mA / mAh, so gravimetric capacity and C-rate no longer treat them as A / Ah) and
+**#1131** (v2.1.5.post8: the Excel unit row is no longer applied, so a bare nominal capacity in
+a journal sheet is the number on the sheet, read as mAh/g). Both are registered as **Δ9 / Δ10 with verdict pending** in
+[architecture plan §7](../cellpy2-architecture-plan.md); whether either changes a number a
+1.x user saw is part of decision **J4**.
+
+### 13.3 #1226 large raw files (out-of-band Epic I work)
+
+[#1226](https://github.com/jepegit/cellpy/issues/1226) was in no plan doc and no milestone. It
+is recorded here as out-of-band Epic I work. A 3-year commercial cell (90 PEC exports, 4 GiB,
+17 M rows) ran out of memory on 32 GiB. What landed on master (all **unreleased**):
+
+| PR | What |
+|---|---|
+| #1233 | `CellpyCell.append_raw(files)` reads only unrecorded files (name + size + mtime; a changed recorded file raises). Multi-file `from_raw` concatenates once instead of O(N²) |
+| #1234, #1235 | `readers/streaming.py`: `build_cellpy_file(files, path, mode=)` and `append_to_cellpy_file(path, files, mode=)` fold one file at a time, spool raw rows to parquet parts and stream `raw.parquet` into the v9 zip. `cellpy.get(path, load_raw=False)` opens a v9 file without raw rows |
+| #1238 | PEC Phase A: one read, no pandas↔polars round trips, core gets only the schema columns (all loaders), new `passthrough_columns=[]` |
+| #1240, #1241 | PEC Phase B: `chunk_rows=n` via `pec_csv.ChunkedRead`, cut at cycle ends; a pre-pass computes the cycle shift and reset threshold (`LoaderDeclarations.reset_state`). Frames equal the whole-file read |
+
+What fits the plan: it reuses core's `update_core_data` gap-append (no core change), checks
+every slice against a full-load oracle (the L6 pattern), fails loud on unsupported shapes, and
+adds benchmarks under `benchmarks/`.
+
+What does not: architecture plan §5.6 said streaming/chunked loading should be a second
+**optional protocol**, designed with the incremental path. The incremental half became
+`SupportsIncrementalLoad` (L1); the chunked half shipped as a loader keyword instead (§13.4).
+
+Status: the GitHub issue is closed (2026-12-02), but cellpy's issue-flow keeps it in
+`02-partly-solved-issues/` (`- [ ] Done`). Remaining tail:
+- `cellpy-connectors` switches to `build_cellpy_file(mode="campaign")` /
+  `append_to_cellpy_file` with `passthrough_columns=[]`;
+- the 90-file `cellpy-pec-fixtures` acceptance run (~4 GiB target);
+- the `max_raw_files_to_merge` default (20) — decision **J6**;
+- multi-file `from_raw` raw dialect (legacy loader + `to_native`) vs single-file `harmonize`
+  (`mask`, `epoch_time_utc`, int widths) — proposed for Stage 6 X1;
+- a grown last file in a multi-file cell (`update()`), and continuation streaming with
+  `step_kwargs` / `summary_kwargs` (raises today).
+
+### 13.4 Debt: chunked loading is PEC-only and outside any protocol
+
+- `streaming.py` checks `instrument != "pec_csv"` and imports `pec_csv.ChunkedRead` directly;
+  the loader receives it as a `chunked=` keyword. No other loader can opt in.
+- So there are two partial-read mechanisms (`load_since` and `ChunkedRead`), and `pec_csv`
+  implements only the second: `c.update()` on a PEC cell always falls back to a full reload.
+- `ChunkedRead` depends on the `BaseLoader` `DataLoader` lifecycle (`parse()` / `loader()`,
+  `fid`, parse errors kept on `chunks.error`) that Stage 6 Epic P deletes. `pec_csv.py` grew
+  from 693 lines (v2.1.6) to 1189.
+- It overlaps I5 #827 (PEC multi-cell), which edits the same file.
+- `passthrough_columns` must match between `build_cellpy_file` and `append_to_cellpy_file` but
+  is not recorded in the file, and a `load_raw=False` cell's empty `raw` cannot be told apart
+  from an empty test.
+
+Proposed response (not confirmed): Stage 6 **P0** "chunked read as an optional loader
+protocol" ([stage6 §3](stage6-github-issues.md#3-epic-p--loader-shell-retirement-cellpy-only)),
+with `pec_csv` ported last in P3, after P0 and #827. Recording "projection" and "raw present"
+in the cell-file metadata is proposed for v10 (stage6 F3).
+
+### 13.5 Open decisions for January (not decided here)
+
+Mirrors the list in [`CURRENT.md`](../../CURRENT.md#open-decisions-for-january-maintainer).
+
+- **J1** Release cellpycore 0.2.7 (core#152 `CellMeta.uuid`, core#153 S3 renumbering) and re-pin.
+- **J2** Version of the next cellpy release: `2.2.0` or another `2.1.x`.
+- **J3** Carry-over per open `v.2.2` item (stage6 H4): #313 #312 #359 #888 #270 #338 #306
+  #827 #687 #691 #352. Nothing rolls silently.
+- **J4** Δ9 (#1149) / Δ10 (#1131) verdicts.
+- **J5** Confirm Stage 6, with or without P0 and the X1 amendment.
+- **J6** `max_raw_files_to_merge` default.

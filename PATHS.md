@@ -37,6 +37,7 @@ active work; use this table when an issue or older text cites a basename only.
 | `stage3-github-issues.md` | [`roadmap/stages/stage3-github-issues.md`](roadmap/stages/stage3-github-issues.md) |
 | `stage4-github-issues.md` | [`roadmap/stages/stage4-github-issues.md`](roadmap/stages/stage4-github-issues.md) |
 | `stage5-github-issues.md` | [`roadmap/stages/stage5-github-issues.md`](roadmap/stages/stage5-github-issues.md) |
+| `stage6-github-issues.md` | [`roadmap/stages/stage6-github-issues.md`](roadmap/stages/stage6-github-issues.md) |
 | `unit-handling-cellpy2-plan.md` | [`archive/foundations/unit-handling-cellpy2-plan.md`](archive/foundations/unit-handling-cellpy2-plan.md) |
 
 Also see folder READMEs under `ecosystem/`, `roadmap/`, `active/`, `archive/`, `research/`.

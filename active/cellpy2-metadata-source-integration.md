@@ -1,6 +1,15 @@
 # External metadata sources — pluggable API integration (design)
 
-Status: **design only** (2026-07-29). Post-2.2 candidate. Makes concrete the **metadata plan
+Status (2026-12-03): **read path executed**; push open. The design was written 2026-07-29 as a
+post-2.2 candidate, then pulled into Stage 5 (maintainer priority 2026-09-26). Shipped:
+`MetadataSource` Protocol + resolver hook (jepegit/cellpy#784 → #1106) and file pointers
+(M4, #1107 → #1119, #1124 → #1126), all in cellpy v2.1.5.post7; `BatBaseClient` and the BatBase
+adapter in cellpy-connectors (#8, #9, #11). Unreleased: the URI map for stored `smb://` / share
+pointers (#1222 → #1232) and zero-mass → NaN (#1223 → #1237). Still open: M3 push
+(`SupportsMetadataPush`, §3.3), tracked in
+[stage6 §6](../roadmap/stages/stage6-github-issues.md). `CellMeta.uuid` (§3.3) is merged in
+cellpycore (core#152) but not released, so cellpy on the 0.2.6 pin cannot set it.
+§4–§5 below are the original plan. Makes concrete the **metadata plan
 [Step 7](../archive/foundations/cellpy2-metadata-handling-plan.md) "DB/API (JSON-LD) — deferred, but keep the door
 open"**, now that there is a **concrete consumer**: *BatBase*, an in-house Django + PostgreSQL
 app holding cell/test metadata, exposed over an HTTP API. Related: #243 (dbreader refactor —
