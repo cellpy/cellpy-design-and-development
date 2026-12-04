@@ -419,8 +419,8 @@ most of the Stage 5 features:
 
 The result: 2.2 was never tagged, although its flagship (L) and the maintainer's priority (M)
 are done, and the version number no longer tells users which API exists. Decision #6 itself
-is **not** changed here. Whether to tag 2.2.0 next, and with which carry-overs, is open
-decision **J2/J3** (§13.5).
+is **not** changed here. Whether to tag 2.2.0 next, and with which carry-overs, is **J2/J3** (§13.5):
+2.2.0 after a short set, the rest to 2.3. The exact set is a recommendation.
 
 Decision #11 (a Δ-row for any patch fix that changes 1.x-visible numbers) has not been applied
 since 2.1.4. Two candidates: **#1149** (v2.1.5.post8: Neware `.ndax` current and capacity are
@@ -481,18 +481,23 @@ protocol" ([stage6 §3](stage6-github-issues.md#3-epic-p--loader-shell-retiremen
 with `pec_csv` ported last in P3, after P0 and #827. Recording "projection" and "raw present"
 in the cell-file metadata is proposed for v10 (stage6 F3).
 
-### 13.5 Open decisions for January (not decided here)
+### 13.5 Open decisions (answered 2026-12-04 where Jan answered)
 
-Mirrors the list in [`CURRENT.md`](../../CURRENT.md#open-decisions-for-january-maintainer).
+The answers, the 2.2.0 item split, and the working conventions live in
+[`CURRENT.md`](../../CURRENT.md#open-decisions-maintainer). This list only mirrors them
+so §13 does not keep saying they are all open.
 
-- ~~**J1** Release cellpycore 0.2.7 (core#152 `CellMeta.uuid`, core#153 S3 renumbering) and re-pin.~~
-  ✅ Done 2026-12-03: core v0.2.7 released; cellpy master pinned by #1242, conda envs by #1243 (merged 2026-12-04).
-- **J2** Version of the next cellpy release: `2.2.0` or another `2.1.x`.
-- **J3** Carry-over per open `v.2.2` item (stage6 H4): #313 #312 #888 #270 #338 #306
-  #827 #687 #691 #352. Nothing rolls silently.
-- **J4** Δ9 (#1149) / Δ10 (#1131) verdicts.
-- **J5** Confirm Stage 6, with or without P0 and the X1 amendment.
-- **J6** `max_raw_files_to_merge` default.
+- ~~**J1** Release cellpycore 0.2.7 and re-pin.~~ ✅ Done. PyPI 0.2.7; cellpy master #1242;
+  conda env files #1243. conda-forge was still **0.2.6** on 2026-12-04 (autotick bot).
+- **J2** Next cellpy release is **2.2.0**, not another 2.1.x. Not tagged yet. Jan said
+  finish some remaining Stage 5 items first.
+- **J3** Some items before that tag; the rest move explicitly to `v.2.3`. The exact list
+  is a recommendation Jan has not ticked: before the tag **#313, #270, #687**; to 2.3
+  **#312, #888, #338, #306, #827, #691** (fuzzy half), **#352**. Reasoning in CURRENT.md.
+- **J4** Δ9 (#1149) / Δ10 (#1131): **undecided**.
+- **J5** Confirm Stage 6, P0, and the X1 amendment: **undecided**. After the tag, confirm
+  Stage 6, then SPEED-30 F1 in core and X1 in cellpy.
+- **J6** `max_raw_files_to_merge` default: **undecided, stays 20**.
 
 ### 13.6 S3 discharge-first renumbering (`cycle_opening`, 2026-12-03)
 
