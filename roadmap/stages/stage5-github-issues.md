@@ -1,7 +1,7 @@
 # Stage 5 — cellpy 2.2 scope plan (issue set)
 
 **Date:** 2026-07-28 (issue set cut 2026-07-29) · **Status sync:** 2026-12-03 ·
-**Status:** 🟡 **partly done, never tagged** — milestone `v.2.2` 8 closed / 12 open. Epic L,
+**Status:** 🟡 **partly done, never tagged** — milestone `v.2.2` 9 closed / 11 open (2026-12-04). Epic L,
 the Epic M read path and I4 shipped inside the `v2.1.x` patch line (v2.1.5 / v2.1.5.post7),
 not as a 2.2 release; S, R and I1–I3/I5 are open. **Latest revision: §13 (2026-12-03).**
 Earlier revisions: §11 (2026-09-08), §12 (2026-09-26).
@@ -390,7 +390,7 @@ with it. §1–§12 stay as written; this section records where things actually 
 | *(Stage 6 M4, pulled forward)* file pointers | #1107, #1124 | ✅ | #1119, #1126 → v2.1.5.post7 |
 | S1 IR at step ends | #313 | ⬜ | no PR; core-first |
 | S2 CCCV split | #312 | ⬜ | no PR; core-first |
-| S3 discharge-first cycles | #359 | 🟡 **implemented, PR [#1244](https://github.com/jepegit/cellpy/pull/1244) pending merge** | Core half: core#153 `renumber_cycles` / `StepDirection`, released in cellpycore 0.2.7 (2026-12-03), pinned on master by #1242. cellpy half: #1244 (open, CI green) adds opt-in `CellpyCell.cycle_opening`, default off. See §13.6 |
+| S3 discharge-first cycles | #359 | ✅ (2026-12-04) | Core half: core#153 `renumber_cycles` / `StepDirection`, released in cellpycore 0.2.7 (2026-12-03), pinned on master by #1242. cellpy half: [#1244](https://github.com/jepegit/cellpy/pull/1244) (merged 2026-12-04, unreleased; #359 closed) adds opt-in `CellpyCell.cycle_opening`, default off. See §13.6 |
 | S4 RPT filters | #888 | ⬜ | no PR |
 | I1 Biologic mpr v3 | #270 | ⬜ | |
 | I2 csv support | #338 | ⬜ | |
@@ -402,7 +402,7 @@ with it. §1–§12 stay as written; this section records where things actually 
 | *(add)* initial-OCV batch plot | #352 | ⬜ | |
 | Tracking | #783 | open | body last updated 2026-10-01 (progress note 2026-09-26) |
 
-Totals: L 6/6, M read path 3/3 (+M4), S 0/4 (S3 implemented, PR pending), I 1/5, R 0/2 (R2 half), #352 open.
+Totals: L 6/6, M read path 3/3 (+M4), S 1/4 (S3 ✅), I 1/5, R 0/2 (R2 half), #352 open.
 
 ### 13.2 Divergence: features shipped as patches
 
@@ -486,9 +486,9 @@ in the cell-file metadata is proposed for v10 (stage6 F3).
 Mirrors the list in [`CURRENT.md`](../../CURRENT.md#open-decisions-for-january-maintainer).
 
 - ~~**J1** Release cellpycore 0.2.7 (core#152 `CellMeta.uuid`, core#153 S3 renumbering) and re-pin.~~
-  ✅ Done 2026-12-03: core v0.2.7 released; cellpy master pinned by #1242 (conda envs: #1243 open).
+  ✅ Done 2026-12-03: core v0.2.7 released; cellpy master pinned by #1242, conda envs by #1243 (merged 2026-12-04).
 - **J2** Version of the next cellpy release: `2.2.0` or another `2.1.x`.
-- **J3** Carry-over per open `v.2.2` item (stage6 H4): #313 #312 #359 #888 #270 #338 #306
+- **J3** Carry-over per open `v.2.2` item (stage6 H4): #313 #312 #888 #270 #338 #306
   #827 #687 #691 #352. Nothing rolls silently.
 - **J4** Δ9 (#1149) / Δ10 (#1131) verdicts.
 - **J5** Confirm Stage 6, with or without P0 and the X1 amendment.
@@ -496,8 +496,8 @@ Mirrors the list in [`CURRENT.md`](../../CURRENT.md#open-decisions-for-january-m
 
 ### 13.6 S3 discharge-first renumbering (`cycle_opening`, 2026-12-03)
 
-[jepegit/cellpy#1244](https://github.com/jepegit/cellpy/pull/1244) (open, CI green, not merged;
-resolves #359) wires core's `renumber_cycles` / `StepDirection` (core#153, cellpycore 0.2.7)
+[jepegit/cellpy#1244](https://github.com/jepegit/cellpy/pull/1244) (merged 2026-12-04, unreleased;
+closed #359) wires core's `renumber_cycles` / `StepDirection` (core#153, cellpycore 0.2.7)
 into loading, step-table and summary building. Design note in cellpy:
 `.issueflows/04-designs-and-guides/cycle-opening.md`.
 
@@ -505,7 +505,7 @@ into loading, step-table and summary building. Design note in cellpy:
 c = cellpy.get("commercial_cell.res", cycle_mode="full_cell", cycle_opening="charge")
 ```
 
-Decisions taken in the PR (hands-off; to be checked at review):
+Decisions taken in the PR (made hands-off; the PR merged 2026-12-04):
 
 1. **A separate `cycle_opening` axis, not a new `cycle_mode` spelling.** `cycle_mode` is a
    free string read in many places (core `TestMode`, ICA direction labels, plotting,
@@ -536,4 +536,5 @@ to every cell.
 - `cycle_opening` support in streaming continuation builds (today they raise, because the
   streaming fold holds only the raw tail; §13.3/§13.4 debt applies).
 
-When #1244 merges (#359 closes with it): tick S3 on #783 and mark S3 ✅ in §13.1.
+#1244 merged 2026-12-04 and closed #359; S3 is ✅ in §13.1. Still to do: tick S3 on the #783
+tracker checklist (needs a write-capable GitHub token).
