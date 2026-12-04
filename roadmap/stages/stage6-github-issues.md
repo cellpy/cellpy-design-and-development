@@ -198,7 +198,7 @@ Ontology mapping (BattINFO/EMMO, F10) stays parked; M1 only reserves the vocabul
 | H1 | #770 clean up migration tests | Remove v1→v2 migration-only tests from `master`; keep those that guard v9 read compat. | yes |
 | H2 | DEPRECATIONS removals due ≤ 2.3 | `MultiCycleOcvFit.data` / `set_data` (due 2.2), `cellpy.collect.IcaOptions` (due 2.3); regenerate `DEPRECATIONS.md`. | yes |
 | H3 | Repo debris | Delete `_old_docs/`; remove `.cellpy_prms_*.conf` legacy-config read path or keep behind a one-line warning; drop `batch_tools/` remnants. | yes |
-| H4 | Stage 5 carry-over decision | Any S/I/R issue still open at 2.2 release is either closed as won't-do, or moved to `v.2.3` **explicitly** with a note here. No silent roll. *(2026-12-04: open on `v.2.2` are #313 #312 #888 #270 #338 #306 #827 #687 #691 #352; the decision is open for January, stage5 §13.5 J3.)* | — |
+| H4 | Stage 5 carry-over decision | Any S/I/R issue still open at 2.2 release is either closed as won't-do, or moved to `v.2.3` **explicitly** with a note here. No silent roll. *(2026-12-04: Jan said finish some before the 2.2.0 tag and send the rest to 2.3. Recommendation, not yet ticked: before the tag #313 #270 #687; to `v.2.3` #312 #888 #338 #306 #827 #691 #352. Detail in CURRENT.md.)* | — |
 
 ## 8. Epic X — v1.x sunset (prepared in 2.3, executed at the gate)
 
@@ -255,7 +255,7 @@ Constraints:
    else is `yolo: no`; drive/auto runs on this epic need the non-yolo lane
    ([jepegit/issue-flow#386](https://github.com/jepegit/issue-flow/issues/386)) or run by hand.
 
-**Added 2026-12-03 — proposed, also to confirm (January):**
+**Added 2026-12-03 — proposed, not confirmed (J5, still undecided on 2026-12-04):**
 
 7. **Add P0 "chunked read as an optional loader protocol"** to Epic P (§3), from the #1226
    chunked-PEC debt (stage5 §13.4). Alternative: keep `ChunkedRead` PEC-only and fold it into
@@ -263,8 +263,8 @@ Constraints:
 8. **Amend X1 and F3**: X1 takes the multi-file legacy `from_raw` path (§8); F3's v10 metadata
    records the raw projection and "raw present" (§2).
 
-Before any of decisions 1–8: Stage 5 needs its release and carry-over decisions (stage5 §13.5
-J1–J3), since H4 and §0 assume a tagged 2.2.
+Before any of decisions 1–8: tag cellpy 2.2.0 (J2/J3 in stage5 §13.5 and CURRENT.md).
+J1 is done. J5 (these decisions, including P0) is still undecided.
 
 ## 10. Candidates considered (dispositions)
 
