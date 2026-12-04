@@ -7,8 +7,8 @@ post-2.2 candidate, then pulled into Stage 5 (maintainer priority 2026-09-26). S
 adapter in cellpy-connectors (#8, #9, #11). Unreleased: the URI map for stored `smb://` / share
 pointers (#1222 → #1232) and zero-mass → NaN (#1223 → #1237). Still open: M3 push
 (`SupportsMetadataPush`, §3.3), tracked in
-[stage6 §6](../roadmap/stages/stage6-github-issues.md). `CellMeta.uuid` (§3.3) is merged in
-cellpycore (core#152) but not released, so cellpy on the 0.2.6 pin cannot set it.
+[stage6 §6](../roadmap/stages/stage6-github-issues.md). `CellMeta.uuid` (§3.3) shipped in
+cellpycore 0.2.7 (core#152, 2026-12-03); cellpy master pins it (#1242), not yet in a cellpy release.
 §4–§5 below are the original plan. Makes concrete the **metadata plan
 [Step 7](../archive/foundations/cellpy2-metadata-handling-plan.md) "DB/API (JSON-LD) — deferred, but keep the door
 open"**, now that there is a **concrete consumer**: *BatBase*, an in-house Django + PostgreSQL
