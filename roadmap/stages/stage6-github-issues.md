@@ -9,7 +9,18 @@ row to the [architecture dashboard](../cellpy2-architecture-plan.md).
 
 Coordinating doc: [cellpy2-architecture-plan.md](../cellpy2-architecture-plan.md) (§3 "complete
 cellpy 2", §5 loader contract, §6 timeline). Day-to-day: [`../../CURRENT.md`](../../CURRENT.md).
+Grouped list: jepegit/cellpy `.issueflows/04-designs-and-guides/task-list.md`.
 Predecessor: [stage5-github-issues.md](stage5-github-issues.md) (2.2, tracking #783).
+
+**Filing (2026-12-05).** Nothing in F, P (including P0), C, M3, H2, H3 or X is a GitHub
+issue yet. H1 is #770, A1 is #73, A2 is #889 (all three already on `v.2.3`). The proposed
+rows wait on J5 (Stage 6 §9 decisions 1–8, still undecided). F1, and the note to leave
+`internal_settings.py` until F1, also wait on cellpycore. After the 2.2.0 tag, then F1 and
+X1. Do not file coupling-review items 9–12 a second time: 9 is P0, 10 is P1–P4, 11 is X1,
+12 is that `internal_settings.py` note. Items 1–8 are fileable, are not this stage, and the
+task list schedules them as later. The review is
+`.issueflows/04-designs-and-guides/coupling-cohesion-review.md` in jepegit/cellpy
+(PR #1261). Read it before filing 1–8. See CURRENT.md.
 
 ## 0. Why a Stage 6
 
@@ -198,7 +209,7 @@ Ontology mapping (BattINFO/EMMO, F10) stays parked; M1 only reserves the vocabul
 | H1 | #770 clean up migration tests | Remove v1→v2 migration-only tests from `master`; keep those that guard v9 read compat. | yes |
 | H2 | DEPRECATIONS removals due ≤ 2.3 | `MultiCycleOcvFit.data` / `set_data` (due 2.2), `cellpy.collect.IcaOptions` (due 2.3); regenerate `DEPRECATIONS.md`. | yes |
 | H3 | Repo debris | Delete `_old_docs/`; remove `.cellpy_prms_*.conf` legacy-config read path or keep behind a one-line warning; drop `batch_tools/` remnants. | yes |
-| H4 | Stage 5 carry-over decision | Any S/I/R issue still open at 2.2 release is either closed as won't-do, or moved to `v.2.3` **explicitly** with a note here. No silent roll. *(2026-12-04: Jan said finish some before the 2.2.0 tag and send the rest to 2.3. Recommendation, not yet ticked: before the tag #313 #270 #687; to `v.2.3` #312 #888 #338 #306 #827 #691 #352. Detail in CURRENT.md.)* | — |
+| H4 | Stage 5 carry-over decision | Any S/I/R issue still open at 2.2 release is either closed as won't-do, or moved to `v.2.3` **explicitly** with a note here. No silent roll. *(2026-12-05: J3 is decided. #313, #270 and #687 are closed and ship in 2.2.0. To `v.2.3`: #312, #888, #338, #306, #827, #691, #352, and CEL-21 (the #1226 90-file run; connectors already call the streaming builders). Not ticked on #783. Those seven issues are still on milestone `v.2.2`. Detail in CURRENT.md.)* | — |
 
 ## 8. Epic X — v1.x sunset (prepared in 2.3, executed at the gate)
 
@@ -236,7 +247,10 @@ Constraints:
    (harmonized raw of `load()` == today's `loader()`) guards every P2/P3 port.
 3. **C2 and X2 wait for F3** (v10). C1 and X1 do not.
 4. **P4 before X3** — the shell is what keeps pandas-shaped `Data` alive on the loader side.
-5. Startable immediately: **F1, P1, C1, A1, A2, H1–H3, X1** (M0–M2 run in Stage 5 now).
+5. Inside the draft, once J5 is confirmed: **F1, P1, C1, A1, A2, H1–H3, X1** have no
+   earlier Stage 6 dependency (M0–M2 already shipped). The task list does not start F1 or
+   X1 before the 2.2.0 tag, and J5 is still undecided. #73, #889 and #770 are the only
+   Stage 6 rows that already exist, on `v.2.3`.
 6. *(2026-12-03)* **`pec_csv.py` is a collision point**: #1226 Phase B (merged), I5 #827, the
    proposed P0 and the P3 port all edit it. Sequence them; do not run them in parallel.
 
@@ -278,18 +292,21 @@ J1 is done. J5 (these decisions, including P0) is still undecided.
 | `OldCellpyCellCore`, `legacy_read`, `to_legacy` | X | **Prepare in 2.3, delete post-gate.** |
 | narwhals / polars-native public frames | parked | Revisit with X3 (pandas optional) — not 2.3. |
 | Volumetric mode, per-test `raw_units`, fsspec beyond ssh | parked | Spot kept; no trigger yet. |
-| Open Stage 5 S/I/R issues | H4 | Explicit move or close at 2.2 release; never a silent roll. |
+| Open Stage 5 S/I/R issues | H4 | J3 decided: the still-open rows go to 2.3 (CURRENT.md). Milestone move and the #783 tick are still manual. No silent roll. |
 | #340 plotly perf | perf | Separate triage (unchanged from stage5 §7). |
-| #1226 chunked-PEC / streaming debt *(2026-12-03)* | P, X, F | **Proposed:** P0 protocol, multi-file `from_raw` into X1, projection + raw-present into F3 (§9 decisions 7–8). |
-| #1226 tail (connectors switch to `build_cellpy_file`, 90-file fixture run, `max_raw_files_to_merge`) | — | Not Stage 6 scope; closes #1226's cellpy issue-flow status (stage5 §13.3). |
+| #1226 chunked-PEC / streaming debt *(2026-12-03)* | P, X, F | **Proposed:** P0 protocol (coupling-review 9), multi-file `from_raw` into X1 (review 11), projection + raw-present into F3 (§9 decisions 7–8). Do not file these again. |
+| #1226 tail | — | Connectors already call the streaming builders. CEL-21 (90-file fixture run) is 2.3 with the J3 set, not a Stage 6 issue. `max_raw_files_to_merge` is J6 (stays 20). |
+| Coupling-review items 1–8 | — | **Not Stage 6.** Fileable later, after reading the review. CURRENT.md lists them. Review 12 is the F1 `internal_settings.py` note, not a new issue. |
 
 ## 11. Next steps
 
 1. Maintainer confirms §9 decisions (edit this file: `Status: confirmed`).
 2. Create tracking issue "cellpy 2.3 (Stage 6) — tracking issue", label `cellpy2-stage6`,
-   milestone `v.2.3`; cut F1–F5, P1–P5 (+ P0 if decision 7 is confirmed), A1–A2 (existing #73/#889), C1–C3, M3, M4 (#1107)
-   (anchor #784), H1–H4 (existing #770), X1–X2 (X3 created at the gate). Record numbers in
-   the "Created issue map" header of this file, mirroring stage5.
+   milestone `v.2.3`; cut F1–F5, P1–P5 (+ P0 if decision 7 is confirmed), C1–C3, M3, H2, H3,
+   X1–X2. A1, A2 and H1 already exist (#73, #889, #770). M4 (#1107) already shipped; do not
+   cut it again. H4's carry-over list is decided (CURRENT.md); ticking #783 and moving the
+   milestone are manual. Do not also file coupling-review items 9–12. X3 is created at the
+   gate. Record numbers in the "Created issue map" header of this file, mirroring stage5.
 3. Add the Stage 6 row to the architecture dashboard; move the "Deferred → 2.3" block in
    `CURRENT.md` to point here.
 4. Draft the epic plan in cellpy (`/iflow-epic <tracking>`), stages = F | P+A+H | C+M | X.
