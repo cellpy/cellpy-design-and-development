@@ -41,3 +41,19 @@ active work; use this table when an issue or older text cites a basename only.
 | `unit-handling-cellpy2-plan.md` | [`archive/foundations/unit-handling-cellpy2-plan.md`](archive/foundations/unit-handling-cellpy2-plan.md) |
 
 Also see folder READMEs under `ecosystem/`, `roadmap/`, `active/`, `archive/`, `research/`.
+
+## Lists that live in cellpy
+
+These are not historical basenames of this repo. [`CURRENT.md`](CURRENT.md) is the
+index that says how they relate to the stages.
+
+| Document | Where |
+|---|---|
+| Grouped task list (2.2.0 / 2.3 split, J4–J6, Stage 6 filing) | jepegit/cellpy `.issueflows/04-designs-and-guides/task-list.md` |
+| Coupling and cohesion review | jepegit/cellpy `.issueflows/04-designs-and-guides/coupling-cohesion-review.md` (PR #1261) |
+
+Review items 1–8 in that review are fileable and are not Stage 6. The task list
+schedules them as later. Items 9–12 are already Stage 6: 9 is P0, 10 is P1–P4,
+11 is X1, 12 is "leave `internal_settings.py` until SPEED-30 F1". Do not file 9–12
+a second time. Detail: [`CURRENT.md`](CURRENT.md) and
+[`roadmap/stages/stage6-github-issues.md`](roadmap/stages/stage6-github-issues.md).
