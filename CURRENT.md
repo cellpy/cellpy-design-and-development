@@ -11,7 +11,7 @@
 | **Current milestone** | **`v.2.3` — tidy (code review follow-up)**, tracking [#1334](https://github.com/jepegit/cellpy/issues/1334) (agreed 2026-12-18): #1327–#1333 and #770. Milestone also holds #73 and #889 (11 open / 0 closed incl. #1334) |
 | **Grouped list** | jepegit/cellpy [`.issueflows/04-designs-and-guides/task-list.md`](https://github.com/jepegit/cellpy/blob/master/.issueflows/04-designs-and-guides/task-list.md) (not re-checked 2026-12-18) |
 | **cellpycore** | **[v0.2.9](https://github.com/cellpy/cellpy-core/releases/tag/v0.2.9)** (2026-12-16); v0.2.8 (2026-12-14) added cross-test `equivalent_full_cycles` (core#159). conda-forge status: unknown (not checked) |
-| **Next stage** | **6** — 🟠 **to be confirmed after 2.3 tidy**; starts with the loader migration (Epic P) ([stage6](roadmap/stages/stage6-github-issues.md)). Target version number: unknown |
+| **Next stage** | **6** — 🟠 **re-planned for 2.4 (proposed 2026-12-18, not yet confirmed)**: loader migration (Epic P) + X1 + housekeeping; SPEED-30, curation and M3 move to 2.5 ([stage6 re-plan](roadmap/stages/stage6-github-issues.md#re-plan-for-24-proposed-2026-12-18-awaiting-maintainer-confirmation)) |
 | **Coordinator** | [roadmap/cellpy2-architecture-plan.md](roadmap/cellpy2-architecture-plan.md) (Stage table) |
 | **Issue set** | [roadmap/stages/stage5-github-issues.md](roadmap/stages/stage5-github-issues.md) |
 | **Ecosystem primer** | [ecosystem/overview.md](ecosystem/overview.md) |
