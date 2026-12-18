@@ -1,26 +1,26 @@
 # Current work
 
 **Start here** for what the ecosystem is actively planning or executing.
-**Status sync:** 2026-12-05 (task list; S1 / I1 / R1 closed). Previous: 2026-12-04 session decisions; full sync 2026-12-03.
+**Status sync:** 2026-12-18 (cellpy v2.2.3, #1324–#1326 merged, 2.3 tidy milestone #1334). Previous: 2026-12-05.
 
 | | |
 |---|---|
-| **Stage** | **5 — cellpy 2.2** — 🟡 **partly done, never tagged** ([stage5 §13](roadmap/stages/stage5-github-issues.md#13-revision-2026-12-03--stage-5-shipped-as-patches-22-never-tagged)). L and the M read path are done. S1, S3, I1, I4 and R1 are done. Still open, and decided for 2.3 (J3): S2, S4, I2, I3, I5, the R2 fuzzy half, #352 |
-| **Tracking** | [jepegit/cellpy#783](https://github.com/jepegit/cellpy/issues/783) (last updated 2026-10-01) · milestone `v.2.2` (**8 open / 12 closed**, checked 2026-12-05). The eight open rows are tracking #783 plus the seven J3 carry-overs, which still sit on `v.2.2` until they are moved · label `cellpy2-stage5` |
-| **Latest cellpy** | **[v2.1.6](https://github.com/jepegit/cellpy/releases/tag/v2.1.6)** (2026-11-29) still on **`cellpycore==0.2.6`**. **Master** (2026-12-05, `69f4b83d`) pins **`cellpycore==0.2.7`** ([#1242](https://github.com/jepegit/cellpy/pull/1242)). Unreleased on that master: #1226 large-raw stack, #1222 / #1223 / #1225, **S3 `cycle_opening`** ([#1244](https://github.com/jepegit/cellpy/pull/1244), merged), #1245 balanced checkup cycles, #1246 SOC / Ah-balance columns, and closed Stage 5 items **#270** ([#1258](https://github.com/jepegit/cellpy/pull/1258)), **#313** ([#1260](https://github.com/jepegit/cellpy/pull/1260)), **#687** ([#1259](https://github.com/jepegit/cellpy/pull/1259)). `checkup_readings` (#1221) shipped in v2.1.6. Conda env files also pin 0.2.7 ([#1243](https://github.com/jepegit/cellpy/pull/1243), merged) |
-| **Grouped list** | jepegit/cellpy [`.issueflows/04-designs-and-guides/task-list.md`](https://github.com/jepegit/cellpy/blob/master/.issueflows/04-designs-and-guides/task-list.md) (2026-12-04; GitHub re-checked 2026-12-05) |
-| **cellpycore** | **[v0.2.7](https://github.com/cellpy/cellpy-core/releases/tag/v0.2.7)** on PyPI (2026-12-03): **core#152** (`CellMeta.uuid`) and **core#153** (discharge-first `renumber_cycles`). **conda-forge still has 0.2.6** (checked 2026-12-04). The feedstock autotick bot is what publishes the bump; until it does, scheduled conda CI cannot solve the 0.2.7 pin |
-| **Next stage** | **6 — cellpy 2.3** — 🟠 **draft, not confirmed** ([stage6](roadmap/stages/stage6-github-issues.md)); decisions in its §9 |
+| **Stage** | **5 — cellpy 2.2** — 🟡 **released as 2.2.0 (2026-12-05), tracking still open.** L, the M read path, S1, S3, S4, I1, I4 and R1 are done. Still open on `v.2.2`: S2 #312, I2 #338, I3 #306, I5 #827, R2 #691, #352 (decided for later, J3; not yet moved) |
+| **Tracking** | [jepegit/cellpy#783](https://github.com/jepegit/cellpy/issues/783) open (last updated 2026-12-14) · milestone `v.2.2` open, **7 open / 13 closed** (#783 plus the six carry-overs above; checked 2026-12-18) |
+| **Latest cellpy** | **[v2.2.3](https://github.com/jepegit/cellpy/releases/tag/v2.2.3)** (2026-12-15) on **`cellpycore==0.2.8`**. **Master** (2026-12-18, `0d8ae105`) pins **`cellpycore==0.2.9`** and carries unreleased work: large-PEC ingest (#1314, #1319, #1321 partly — #1321 still open) and the code-review follow-ups #1324–#1326 (see Active focus) |
+| **Current milestone** | **`v.2.3` — tidy (code review follow-up)**, tracking [#1334](https://github.com/jepegit/cellpy/issues/1334) (agreed 2026-12-18): #1327–#1333 and #770. Milestone also holds #73 and #889 (11 open / 0 closed incl. #1334) |
+| **Grouped list** | jepegit/cellpy [`.issueflows/04-designs-and-guides/task-list.md`](https://github.com/jepegit/cellpy/blob/master/.issueflows/04-designs-and-guides/task-list.md) (not re-checked 2026-12-18) |
+| **cellpycore** | **[v0.2.9](https://github.com/cellpy/cellpy-core/releases/tag/v0.2.9)** (2026-12-16); v0.2.8 (2026-12-14) added cross-test `equivalent_full_cycles` (core#159). conda-forge status: unknown (not checked) |
+| **Next stage** | **6** — 🟠 **to be confirmed after 2.3 tidy**; starts with the loader migration (Epic P) ([stage6](roadmap/stages/stage6-github-issues.md)). Target version number: unknown |
 | **Coordinator** | [roadmap/cellpy2-architecture-plan.md](roadmap/cellpy2-architecture-plan.md) (Stage table) |
 | **Issue set** | [roadmap/stages/stage5-github-issues.md](roadmap/stages/stage5-github-issues.md) |
 | **Ecosystem primer** | [ecosystem/overview.md](ecosystem/overview.md) |
 
-Shipped behind us: Stages 0–4 → stable **v2.0.0** / **v2.1.0**. Stage 5 features did land,
-but they shipped inside the `v2.1.x` patch line (Epic L and the Epic M read path in
-**v2.1.5.post7**, 2026-10-03), not as a 2.2 release. That breaks stage5 decision #6
-("bugs go out as `v2.1.x` patches; features join 2.2"). The divergence is recorded in
-[stage5 §13.2](roadmap/stages/stage5-github-issues.md#132-divergence-features-shipped-as-patches);
-the forward answer is in the decisions below (next release is 2.2.0, not another 2.1.x patch).
+Shipped behind us: Stages 0–4 → stable **v2.0.0** / **v2.1.0**. Stage 5 features first shipped
+inside the `v2.1.x` patch line (Epic L and the Epic M read path in **v2.1.5.post7**, 2026-10-03),
+recorded in [stage5 §13.2](roadmap/stages/stage5-github-issues.md#132-divergence-features-shipped-as-patches).
+**v2.2.0** was tagged 2026-12-05 (J2) and the `v2.2.x` line followed, including epic
+[#1298](https://github.com/jepegit/cellpy/issues/1298) (trustworthy per-cycle totals, closed 2026-12-14, in v2.2.3).
 
 ---
 
@@ -32,57 +32,17 @@ Do not invent an answer for those rows.
 | # | Decision | Answer |
 |---|---|---|
 | J1 | Release cellpycore 0.2.7 and re-pin cellpy | ✅ **Done 2026-12-03/04.** Core v0.2.7 is on PyPI. Cellpy master pins it (#1242). Conda env files pin it too (#1243). conda-forge still lags at 0.2.6 (see the table above). Unblocked S3 (#359, merged as #1244) and `CellMeta.uuid` in the BatBase adapter |
-| J2 | Version of the next cellpy release | **Decided. 2.2.0. Not another 2.1.x patch. Not tagged yet.** The Stage 5 items still open on the morning of 2026-12-04 (#313, #270, #687) are closed and ship in that tag. Publishing the GitHub release is still manual. Still open and in 2.2.0: #1256, #1255, #1178 |
+| J2 | Version of the next cellpy release | ✅ **Done.** v2.2.0 released 2026-12-05 with #313, #270, #687; #1256, #1255, #1178 followed in v2.2.1 |
 | J3 | Stage 5 carry-over (stage6 H4) | **Decided.** #312, #888, #338, #306, #827, #691 and #352 go to 2.3, together with CEL-21 (the #1226 90-file PEC acceptance run; connectors already call the streaming builders). Not closed as won't-do. The list is not ticked on #783. Those seven issues are still on milestone `v.2.2` (checked 2026-12-05). Moving them and ticking #783 are manual |
 | J4 | Δ verdicts for #1149 (ndax milli-units) and #1131 (nominal-capacity unit row) | **Undecided.** Both issues are closed. Δ9 / Δ10 in [architecture plan §7](roadmap/cellpy2-architecture-plan.md#7-known-behavior-deltas-103--10420--the-delta-register) stay "verdict pending". Decision #11 still wants a Δ-row |
-| J5 | Confirm Stage 6 (§9 decisions 1–8), including **P0** and the X1/F3 amendments | **Undecided.** The 2026-12-03 "yes" started bookkeeping (sync these docs, release core 0.2.7). It did not confirm Stage 6. After the 2.2.0 tag: confirm Stage 6, then start SPEED-30 **F1** in cellpy-core and the **X1** legacy inventory in cellpy. Stage 6 §9 decision 4 (delete the legacy bridge in 2.4, or call that deletion 3.0) is part of that set and is also undecided |
+| J5 | Confirm Stage 6 (§9 decisions 1–8), including **P0** and the X1/F3 amendments | **Undecided.** The 2026-12-03 "yes" started bookkeeping (sync these docs, release core 0.2.7). It did not confirm Stage 6. 2026-12-18: 2.3 became a tidy milestone (#1334); Stage 6 is to be confirmed after it and starts with the loader migration (Epic P). §9 decisions 1–8 are still not confirmed. Stage 6 §9 decision 4 (delete the legacy bridge in 2.4, or call that deletion 3.0) is part of that set and is also undecided |
 | J6 | `max_raw_files_to_merge` default for in-memory multi-file `get` (#1226) | **Undecided. Stays 20** until changed. Raising the default widens the in-memory path that runs out of memory. The error already points at `build_cellpy_file` |
 
-## cellpy 2.2.0 scope (2026-12-05)
+## cellpy 2.2.0 scope — shipped
 
-J2 and J3 are decided. The grouped list is the cellpy task list linked above. GitHub was re-checked 2026-12-05: the three items that were still "before the tag" on 2026-12-04 morning are closed.
-
-**Closed; ships when 2.2.0 is tagged** (do not cut another 2.1.x patch, J2):
-
-| Item | State |
-|---|---|
-| **S1** [#313](https://github.com/jepegit/cellpy/issues/313) IR at the start and end of a charge or discharge | Closed 2026-12-04 ([#1260](https://github.com/jepegit/cellpy/pull/1260)). Unreleased |
-| **I1** [#270](https://github.com/jepegit/cellpy/issues/270) BioLogic `.mpr` data-module version 3 | Closed 2026-12-04 ([#1258](https://github.com/jepegit/cellpy/pull/1258)). Unreleased |
-| **R1** [#687](https://github.com/jepegit/cellpy/issues/687) `scp://` SSH-config host aliases | Closed 2026-12-04 ([#1259](https://github.com/jepegit/cellpy/pull/1259)). Unreleased |
-| [#1226](https://github.com/jepegit/cellpy/issues/1226) large-raw append, streaming, PEC chunked read | Closed 2026-12-02. Cellpy slice done. Tail is CEL-21, in 2.3 |
-| **S3** [#359](https://github.com/jepegit/cellpy/issues/359) cycle opening | Closed. [#1244](https://github.com/jepegit/cellpy/pull/1244), unreleased |
-| [#1222](https://github.com/jepegit/cellpy/issues/1222) URI map · [#1223](https://github.com/jepegit/cellpy/issues/1223) zero mass | Closed. #1232 and #1237, unreleased |
-
-Also unreleased on that master, and in the same tag: #1225, #1245, #1246. `checkup_readings` (#1221) is already in **v2.1.6**.
-
-**Still open, in 2.2.0:**
-
-| Item | What is left |
-|---|---|
-| [#1256](https://github.com/jepegit/cellpy/issues/1256) | Restore `cellpy_units` when a v9 `.cellpy` is opened again. [#1254](https://github.com/jepegit/cellpy/issues/1254) is the one-line probe duplicate; close it (manual) |
-| [#1255](https://github.com/jepegit/cellpy/issues/1255) | Accept `cell_name` on `cellpy.get` and store it on the cell |
-| [#1178](https://github.com/jepegit/cellpy/issues/1178) | Move the flaky benchmark onto the scheduled suite |
-
-**Move to 2.3** (J3, stage6 H4). Do not close them as won't-do. They are still on milestone `v.2.2` until moved.
-
-| Item | Why it waits |
-|---|---|
-| **S2** [#312](https://github.com/jepegit/cellpy/issues/312) split a CCCV step into CC and CV substeps | Still core-first. Needs a CC-to-CV index and substep columns. Not started |
-| **S4** [#888](https://github.com/jepegit/cellpy/issues/888) reference-performance-test filters | `filter_summary` only handles rate. `temperature_cell_*` is declared and never filled |
-| **I2** [#338](https://github.com/jepegit/cellpy/issues/338) CSV format inspection | What is left is opt-in content sniffing. A wrong guess would change which loader runs |
-| **I3** [#306](https://github.com/jepegit/cellpy/issues/306) exporter from an Arbin database | Needs Windows, MSSQL and pyodbc to check for real. CI has no Arbin database |
-| **I5** [#827](https://github.com/jepegit/cellpy/issues/827) multi-cell PEC CSV | Edits `pec_csv.py`, which also owns `ChunkedRead`. Only after P0, if Stage 6 confirms P0 (J5) |
-| **R2** [#691](https://github.com/jepegit/cellpy/issues/691) fuzzy half | The exact project-folder join shipped in #900 (v2.1.3). Fuzzy folder-name hints remain |
-| [#352](https://github.com/jepegit/cellpy/issues/352) initial-OCV batch plot | OCV before cycle 1. Not started |
-| CEL-21 | #1226 tail: 90-file PEC acceptance run against `cellpy/cellpy-pec-fixtures`. Connectors already call the streaming builders |
-
-**Order:**
-
-1. The three open rows above are the remaining 2.2.0 code. Jan publishes **2.2.0** from `master` (`gh release create v2.2.0 --target master`). Cloud-agent tokens cannot. `.github/workflows/release.yml` trusted-publishes to PyPI when that release is published. Then tick the finished boxes on [#783](https://github.com/jepegit/cellpy/issues/783) and move the J3 issues to milestone `v.2.3`. Close #1254.
-2. Confirm Stage 6 (J5): §9 decisions 1–8, including P0 and the X1/F3 amendments. Decision 4 (delete the legacy bridge in 2.4, or call that deletion 3.0) stays inside that set.
-3. Then SPEED-30 **F1** (header object: value + unit + dtype, behind `Schema`) in cellpy-core, and the **X1** legacy inventory in cellpy (`native_schema=False`, `OldCellpyCellCore`, both `from_raw` dialects). Those two can run in parallel. F1–F5, P0–P5, X1–X2, H2, H3 and M3 are proposed and not filed. F1, and leaving `internal_settings.py` until F1, wait on cellpycore. The others wait on Stage 6.
-
-**Known debt that 2.2.0 does not fix:** chunked loading exists only for PEC and sits outside any loader protocol. `readers/streaming.py` checks `instrument != "pec_csv"` and imports `pec_csv.ChunkedRead` directly. The proposed home is Stage 6 P0 (coupling-review item 9). Undecided (J5). Do not file that a second time.
+v2.2.0 (2026-12-05) and v2.2.1 (2026-12-06) shipped everything listed for 2.2.0 on 2026-12-05,
+plus S4 #888. #1254 is closed. Still manual: tick #783 and move the J3 carry-overs to a later
+milestone. CEL-21 (90-file PEC acceptance run): status unknown.
 
 ## Working conventions (this Project, 2026-12-04)
 
@@ -92,10 +52,10 @@ Also unreleased on that master, and in the same tag: #1225, #1245, #1246. `check
 
 ---
 
-## Patch stream (`v2.1.x`)
+## Patch stream (`v2.1.x` → `v2.2.x`)
 
-Meant to be separate from 2.2 (stage5 decision #6, amended by #11). Since 2.1.4 it has
-carried most of the Stage 5 features as well.
+Meant to be separate from 2.2 (stage5 decision #6, amended by #11). Since 2.1.4 it carried
+most of the Stage 5 features as well; `v2.2.x` continues it.
 
 | Release | When | Highlights |
 |---|---|---|
@@ -103,33 +63,50 @@ carried most of the Stage 5 features as well.
 | **v2.1.2** (+post1) | 2026-08-09–10 | Plot families → `SummaryOptions` (#868), `collect_dva` (#863), static export (#818), **atomic `.cellpy` writes** (#845), **`refresh_after`** (#846) |
 | **v2.1.3** (+post1–post3) | 2026-08-16 → 09-05 | Batch-load speed epic #896 (#897–#902, zstd v9 #912), `executor="processes"` (#920), `export_project` (#878), ICA recipe unification (#987) |
 | **v2.1.4** | 2026-09-08 | On `cellpycore==0.2.5`. Capacity rebase-on-load **#989** (Δ8), journal `version` (#1000), `cellpy setup` TOML-only (#960) |
-| **v2.1.5** (+post1–post6) | 2026-09-09 → 09-25 | On `cellpycore==0.2.6`. **L6 oracle** (#778 → #1016), **I4** fail-loud declared-but-absent column (#761 → #1049, post2) |
-| **v2.1.5.post7** | 2026-10-03 | **Stage 5 flagship shipped as a patch:** Epic L (#779 protocol, #780 `load_since`, #164 `c.update()`, #781 `live.poll()`, #782 `Batch.refresh()` / `poll()`), Epic M read path (#784 `MetadataSource`, #1106) and M4 file pointers pulled forward from Stage 6 (#1107 → #1119, #1124 → #1126) |
-| **v2.1.5.post8–post11** | 2026-10-16 → 11-13 | **#1131** nominal-capacity unit row and **#1149** ndax milli-units (both change numbers → Δ candidates), Neware aux channels via `aux_map` (#1184 → #1201), `save_bundle` `.cfz` (#1177), Bio-Logic start time (#1164) |
-| **v2.1.6** | 2026-11-29 | `checkup_readings` (#1221; the "results half" of Epic M3), uv-first install docs (#1212) |
-| *Unreleased on master* | 2026-12-01 → 12-05 | On **`cellpycore==0.2.7`** (#1242; conda env files #1243). **#1226 large raw files** (`append_raw` #1233, streaming #1234–#1235, PEC Phase A #1238, PEC Phase B `chunk_rows` #1240–#1241), URI map **#1222** (#1232), zero-mass NaN **#1223** (#1237), pandas 3 `fillna` (#1225), **S3 `cycle_opening`** (#1244), balanced checkup cycles (#1245), SOC / Ah-balance columns (#1246), **S1 #313** (#1260), **I1 #270** (#1258), **R1 #687** (#1259) |
+| **v2.1.5** (+post1–post6) | 2026-09-09 → 09-25 | On `cellpycore==0.2.6`. **L6 oracle** (#778 → #1016), **I4** fail-loud declared-but-absent column (#761 → #1049, post2), LLM-agent docs (`llms.txt`, post3/post5), MCP `find_cells` raw listing (#1088, post6) |
+| **v2.1.5.post7** | 2026-10-03 | **Stage 5 flagship shipped as a patch:** Epic L (#779, #780, #164 `c.update()`, #781 `live.poll()`, #782 `Batch.refresh()`), Epic M read path (#784, #1106), M4 file pointers (#1107 → #1119, #1124 → #1126), `src/` layout (#1109) |
+| **v2.1.5.post8–post11** | 2026-10-16 → 11-13 | **#1131** nominal-capacity unit row and **#1149** ndax milli-units (Δ candidates), Neware aux channels (#1201), `save_bundle` `.cfz` (#1132), Bio-Logic start time (#1164) |
+| **v2.1.6** | 2026-11-29 | `checkup_readings` (#1221), uv-first install docs (#1212) |
+| **v2.1.7** | 2026-12-04 | On `cellpycore==0.2.7`. #1226 large raw files (`append_raw`, streaming `build_cellpy_file`, PEC `chunk_rows`), **S3 `cycle_opening`** (#359), SOC / Ah-balance columns, rate-based checkup readings, URI map (#1222), zero-mass NaN (#1223) |
+| **v2.2.0** | 2026-12-05 | **S1** step-jump IR (#313), **I1** Bio-Logic `.mpr` v3 (#270), **R1** SSH-config aliases (#687), `get(chunk_rows=)` for PEC (#1251), SoC across tests (#1268) |
+| **v2.2.1** | 2026-12-06 | **S4** reference-performance tests (#888: recipe, `find_rpt_blocks`, `plot_rpt`), SoC re-anchoring (#1276), `cellpy_units` restored on reopen (#1256), `get(cell_name=)` (#1255), first-rest plot (#352 first slice), benchmark off PRs (#1178) |
+| **v2.2.2** | 2026-12-10 | `cellpy.peek()` and `cellpy.read_frames()` — cheap partial reads of v9 files (#1294) |
+| **v2.2.3** | 2026-12-15 | On `cellpycore==0.2.8`. Epic #1298: cross-test `equivalent_full_cycles` (#1296), opt-in energy columns (#1291), pulse DCIR (#1292), counter resets (#1297), IR in ohms for every loader (#1289), per-step counter helper (#1290, #1293), `cellpy serve` fix (#660) |
+| *Unreleased on master* | 2026-12-16 → 12-18 | On **`cellpycore==0.2.9`**. Large-PEC ingest: chunked by default, parquet spool, opt-in stream engine (#1314 → #1315–#1318, #1319, #1321 partly). Code review follow-ups #1324–#1326 (Active focus) |
 
 ---
 
-## Active focus — Stage 5 status per item
+## Active focus — 2.3 tidy milestone
 
-Status as of 2026-12-05, checked against GitHub and the release tags.
-✅ done · 🟡 partly done · ⬜ open.
+Status as of 2026-12-18. ✅ done · 🟡 partly done · ⬜ open.
 
-| Epic | Items | Status | Notes |
-|---|---|---|---|
-| **L** Live / incremental | #778 · #779 · #780 · #164 · #781 · #782 | ✅ all six (v2.1.5 / v2.1.5.post7) | [active/cellpy2-live-incremental-design.md](active/cellpy2-live-incremental-design.md) executed. `pec_csv` has no `load_since`, so `c.update()` on a PEC cell always does a full reload |
-| **M** External metadata (read path) | #784 (M1) · connectors#8 (M0) · connectors#9 (M2) | ✅ (v2.1.5.post7) | M4 (#1107) and #1124 pulled forward from Stage 6 and shipped. connectors#11 (`files[]` → `FileRef`) closed 2026-11-29. M3 push is Stage 6 and is not filed |
-| **S** Step/summary science | #313 (S1) · #312 (S2) · #359 (S3) · #888 (S4) | 🟡 2 / 4 — S1 ✅ (#1260), S3 ✅ ([#1244](https://github.com/jepegit/cellpy/pull/1244)) | S2 and S4 go to 2.3 (J3). S3 is opt-in `cycle_opening`, default off (Δ11) |
-| **I** Instruments / IO | #270 (I1) · #338 (I2) · #306 (I3) · #761 (I4) · #827 (I5) | 🟡 2 / 5 — I1 ✅ (#1258), I4 ✅ | I2, I3 and I5 go to 2.3. #827 waits on P0 if J5 confirms it |
-| **R** Remote / discovery | #687 (R1) · #691 (R2) | 🟡 R1 ✅ (#1259); R2 exact join done (#900) | Fuzzy half of #691 goes to 2.3 |
-| *(opportunistic)* | #352 initial-OCV batch plot | ⬜ | Decided for 2.3. Still on milestone `v.2.2` |
-| *(out of band)* | **#1226** large raw files | ✅ cellpy slice closed | Recorded in [stage5 §13.3](roadmap/stages/stage5-github-issues.md#133-1226-large-raw-files-out-of-band-epic-i-work). Connectors already call the streaming builders. Remaining tail is CEL-21 (90-file run, 2.3) and J6. Issue-flow file stays in `02-partly-solved-issues/` (`- [ ] Done`) |
+**December code review follow-ups, merged 2026-12-18 (unreleased):**
 
-**S3 follow-up candidates** (not scheduled; listed as out of scope in PR #1244, detail in
-[stage5 §13.6](roadmap/stages/stage5-github-issues.md#136-s3-discharge-first-renumbering-cycle_opening-2026-12-03)):
-a per-cell journal column (`CellSpec.cycle_opening`); a `config.reader.cycle_opening` default;
-`cycle_opening` support in streaming continuation (and `chunk_rows`) builds.
+| PR | What |
+|---|---|
+| [#1324](https://github.com/jepegit/cellpy/pull/1324) | Bug fixes (arbin_res, sql_dbreader, ocv_rlx), one `CellpyError` base, module loggers, `ruff check` in CI, `DEPRECATIONS.md` register, plot functions importable from `cellpy.plotting` |
+| [#1325](https://github.com/jepegit/cellpy/pull/1325) | Deprecated names removed in **2.4**; `cellpy.utils.batch` shim deprecated; logging opt-in |
+| [#1326](https://github.com/jepegit/cellpy/pull/1326) | `cellpy run` on journals / folders fixed via `cellpy.batch.load`; batch example notebook and cookie template rewritten for `cellpy.batch` |
+
+**Next: `v.2.3` tidy** ([#1334](https://github.com/jepegit/cellpy/issues/1334)). No behaviour change beyond new
+deprecation warnings, no `.cellpy` format change; names deprecated in 2.3 are removed in **2.5**.
+
+| Round | Items | Status |
+|---|---|---|
+| 1 | Refresh `CURRENT.md` (this file) · [#1327](https://github.com/jepegit/cellpy/issues/1327) removal release for `utils.collectors` / `utils.ica` · [#1328](https://github.com/jepegit/cellpy/issues/1328) deprecate `concat_summaries` · [#1329](https://github.com/jepegit/cellpy/issues/1329) loaders read `cellpy.config` · [#1330](https://github.com/jepegit/cellpy/issues/1330) mypy + `py.typed` · [#770](https://github.com/jepegit/cellpy/issues/770) migration tests | ⬜ |
+| 2 | [#1331](https://github.com/jepegit/cellpy/issues/1331) plot code → `cellpy.plotting`, then [#1332](https://github.com/jepegit/cellpy/issues/1332) split `sequence_plotter` | ⬜ |
+| 3 | [#1333](https://github.com/jepegit/cellpy/issues/1333) diagnostic `print` → loggers, one module per PR | ⬜ |
+
+**Stage 5 leftovers** (open items still on `v.2.2`; not part of #1334):
+
+| Epic | Status | Open |
+|---|---|---|
+| **L** Live / incremental | ✅ | — (`pec_csv` has no `load_since`) |
+| **M** External metadata (read path) | ✅ | M3 push not filed |
+| **S** Step/summary science | 🟡 3 / 4 (S1, S3, S4) | S2 #312 |
+| **I** Instruments / IO | 🟡 2 / 5 (I1, I4) | I2 #338, I3 #306, I5 #827 |
+| **R** Remote / discovery | 🟡 R1 ✅ | R2 #691 fuzzy half |
+| *(opportunistic)* | 🟡 first slice in v2.2.1 | #352 |
 
 ## Known debt (new since 2026-09-08)
 
@@ -153,16 +130,17 @@ a per-cell journal column (`CellSpec.cycle_opening`); a `config.reader.cycle_ope
 |---|---|---|
 | Data curation / provenance (#206) | [active/cellpy2-data-curation-provenance.md](active/cellpy2-data-curation-provenance.md) | Stage 6 Epic C (draft). Epic L, its prerequisite, has shipped |
 
-## Stage 6 (2.3) — draft
+## Stage 6 — to be confirmed
 
-[roadmap/stages/stage6-github-issues.md](roadmap/stages/stage6-github-issues.md) (2026-09-26,
-amended 2026-12-03): SPEED-30 headline (F), loader-shell retirement (P, plus the proposed P0),
-#206 phase 1 (C), Epic M push (M3), housekeeping (H) and v1.x-sunset preparation (X).
-`v.2.3` milestone holds #73 GITT/PITT, #889 Fredrik ICA and #770 (**3 open**, checked
-2026-12-05); label `cellpy2-stage6` exists (on #1107 and #1124). No tracking issue yet.
-F1–F5, P0–P5, X1–X2, H2, H3, M3 and C are proposed and not filed. They wait on J5.
-F1 also waits on cellpycore. v1.x sunset gate: **2027-07-26** (decision #438-6).
-§9 decision 4 (delete the legacy bridge in 2.4, or call that deletion 3.0) is undecided.
+2.3 is now the tidy milestone (#1334). Per #1334, **Stage 6 starts after it, with the loader
+migration (Epic P)**. Its release number is unknown; the plan
+[roadmap/stages/stage6-github-issues.md](roadmap/stages/stage6-github-issues.md) still says 2.3
+and has not been revised. Scope there: SPEED-30 (F), loader-shell retirement (P, plus proposed P0),
+#206 phase 1 (C), Epic M push (M3), housekeeping (H), v1.x-sunset preparation (X). F/P/X/H/M3/C
+items are proposed and not filed; §9 decisions 1–8 (J5) are still unconfirmed. #73 GITT/PITT and
+#889 Fredrik ICA sit on `v.2.3` but are not in #1334. v1.x sunset gate: **2027-07-26** (decision #438-6).
+Note: #1325 already set **2.4** as the removal release for the deprecated names; how that relates to
+§9 decision 4 (legacy bridge in 2.4 or 3.0) is unknown.
 
 ## Coupling and cohesion (not a second Stage 6)
 
