@@ -22,7 +22,7 @@ task list schedules them as later. The review is
 `.issueflows/04-designs-and-guides/coupling-cohesion-review.md` in jepegit/cellpy
 (PR #1261). Read it before filing 1–8. See CURRENT.md.
 
-## Re-plan for 2.4 (proposed 2026-12-18, awaiting maintainer confirmation)
+## Re-plan for 2.4 (confirmed by the maintainer 2026-12-18)
 
 **Why.** This plan was written for 2.3. On 2026-12-18 2.3 shipped as the tidy release
 (jepegit/cellpy#1334, tag `v2.3.0`), so Stage 6 moves to **2.4**. Three facts written
@@ -74,9 +74,11 @@ from b1 (accepted rule), so each item lands as its own PR before that.
 (not SPEED-30). 2 → yes. 3 → done (M read path shipped in 2.2). 4 → open until the gate.
 5 → C to 2.5. 6 → unchanged. 7 → yes. 8 → yes (X1 part now; F3 part with F in 2.5).
 
-**On confirmation:** create milestone `v.2.4`, a tracking issue "cellpy 2.4 (Stage 6) —
-tracking issue" with label `cellpy2-stage6`, and issues P0, P1, P2, P3, P4a, P5, X1, H;
-move #73 and #889 to `v.2.4`. F, C, M3 and X2 are filed when 2.5 is planned.
+**Created issue map (2026-12-18, jepegit/cellpy, milestone `v.2.4`, label `cellpy2-stage6`):**
+tracking #1373 · P0 #1365 · P1 #1366 · P2 #1367 · P3 #1368 · P4a #1369 · P5 #1370 ·
+X1 #1371 · H #1372. #73 and #889 moved to `v.2.4` (optional). F, C, M3 and X2 are filed
+when 2.5 is planned. This confirms J5 under the re-plan; the 2.3-era sections below are kept
+for history.
 
 ## 0. Why a Stage 6
 
