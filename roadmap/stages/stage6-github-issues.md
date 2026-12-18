@@ -1,4 +1,4 @@
-# Stage 6 — cellpy 2.3 scope plan (issue set)
+# Stage 6 — cellpy 2.4 scope plan (issue set; drafted for 2.3)
 
 **Date:** 2026-09-26 · **Amended:** 2026-12-03 (proposals only: P0, X1/F3 notes, §9
 decisions 7–8; status notes in §3/§6) · **Status:** 🟠 **draft — proposed for maintainer
@@ -21,6 +21,64 @@ X1. Do not file coupling-review items 9–12 a second time: 9 is P0, 10 is P1–
 task list schedules them as later. The review is
 `.issueflows/04-designs-and-guides/coupling-cohesion-review.md` in jepegit/cellpy
 (PR #1261). Read it before filing 1–8. See CURRENT.md.
+
+## Re-plan for 2.4 (confirmed by the maintainer 2026-12-18)
+
+**Why.** This plan was written for 2.3. On 2026-12-18 2.3 shipped as the tidy release
+(jepegit/cellpy#1334, tag `v2.3.0`), so Stage 6 moves to **2.4**. Three facts written
+after this plan change its shape:
+
+1. **2.4 uses pre-releases** (`release-lines-and-backports.md`, accepted 2026-12-18):
+   beta plus at least one rc, master frozen from b1. A stage that runs for months must
+   reach b1 with a scope that is finished, not half done.
+2. **Deprecation policy.** Names deprecated in 2.N are removed in 2.N+2 (2.3 tidy rule;
+   `DEPRECATIONS.md`). `BaseLoader`, `AutoLoader` and `TxtLoader` are public: custom
+   loaders subclass them (`docs/examples/07_custom_loaders.md`,
+   `local_instrument.py`). Deleting them in 2.4 without a deprecation breaks that rule.
+3. **2.4 already removes** the names registered for removal in 2.4 (the
+   `cellpy.utils.batch` shim, `loadcell`, `get_summary`, `set_*`, …; jepegit/cellpy#1325).
+
+**What already exists (checked on master `6fc3d91`).** 18 loaders still subclass the
+shell (`grep "class .*(BaseLoader|AutoLoader|TxtLoader)"`). Only
+`maccor_txt_native.MaccorTxtLoader` is a plain Protocol loader, and it is used only in
+tests. Every loader already has `parse()` + `declarations()`; single-file `from_raw`
+already reads raw through `harmonize(parse())` (#560 Phase C); multi-file `from_raw` and
+`append_raw` still use `loader()` + `to_native`. The oracles P needs are in place:
+`tests/test_loader_goldens.py` (golden parquet per loader), `test_loader_port_parity.py`
+(two-stage vs legacy values), `test_loader_two_stage.py`, and
+`tests/test_tier3_check_loader.py`, whose test-side adapters already wrap `biologics_mpr`
+and `batmo_bdf` as `InstrumentLoader` (they work around the `AtomicLoad.name` collision
+with the contract's class-level `name`). `native_schema=False`: 39 hits in `src/` and
+`tests/` (two src files: `cellreader.py`, `cell_schema.py`).
+
+**Proposed 2.4 scope (cellpy only, no cellpycore release needed):**
+
+| # | Change from the 2.3 draft |
+|---|---|
+| **P0** | In (decision 7 = yes). Chunked read becomes an optional protocol. Sequenced with #827, because both edit `pec_csv.py`. |
+| **P1** | In. First commit: lift the `_two_stage_load` adapter from `test_tier3_check_loader.py` into `instruments/` as a production wrapper, so every legacy `DataLoader` gets an `InstrumentLoader` face. Then route `from_raw` (single and multi-file) and `set_instrument` through one boundary that calls `load()` and stamps provenance. Built-ins register in the same registry as entry-point loaders. |
+| **P2, P3** | In. Ports in the order of the draft, `pec_csv` last. Oracle: the existing goldens and parity tests, unchanged. |
+| **P4** | **Split.** **P4a (2.4):** deprecate `AtomicLoad`, `BaseLoader`, `AutoLoader`, `TxtLoader` and `processors/` (warn when subclassed or instantiated, register in `DEPRECATIONS.md`, removal 2.6). **P4b (2.6):** delete them. |
+| **P5** | In, and it replaces the `BaseLoader` text in `07_custom_loaders.md`, so P4a has a documented replacement. |
+| **X1** | In. After P1, multi-file `from_raw` and `append_raw` go through `harmonize` per file, so the two raw dialects become one. Inventory of `native_schema=False` / `OldCellpyCellCore` / `to_legacy` sites. This is what unblocks the `CellpyCell` split (coupling review 11). |
+| **H** | In: remove everything due in 2.4 in `DEPRECATIONS.md`; H3 repo debris. H1 (#770) and the 2.2/2.3 removals are done. |
+| **F, C, M3, X2** | **Move to 2.5.** F (SPEED-30) is core-first and can start in cellpy-core at any time; F3 (file v10), C2 and X2 follow it. Doing F in 2.4 as well would put a file-format change and the loader port in one frozen beta. |
+| **A1, A2** (#73, #889) | Independent. Move from `v.2.3` to `v.2.4` as optional; they do not block b1. |
+| **X3** | After the gate (2027-07-26). Release number decided then (decision 4 stays open). |
+| `CellpyCell` split | 2.5, after X1 (coupling review 11, code review S13). |
+
+**Release shape.** 2.4 b1 when P0–P3, P4a, P5, X1 and H are merged. Master is frozen
+from b1 (accepted rule), so each item lands as its own PR before that.
+
+**Decisions 1–8 under this re-plan:** 1 → Stage 6 = **2.4**, headline = loader migration
+(not SPEED-30). 2 → yes. 3 → done (M read path shipped in 2.2). 4 → open until the gate.
+5 → C to 2.5. 6 → unchanged. 7 → yes. 8 → yes (X1 part now; F3 part with F in 2.5).
+
+**Created issue map (2026-12-18, jepegit/cellpy, milestone `v.2.4`, label `cellpy2-stage6`):**
+tracking #1373 · P0 #1365 · P1 #1366 · P2 #1367 · P3 #1368 · P4a #1369 · P5 #1370 ·
+X1 #1371 · H #1372. #73 and #889 moved to `v.2.4` (optional). F, C, M3 and X2 are filed
+when 2.5 is planned. This confirms J5 under the re-plan; the 2.3-era sections below are kept
+for history.
 
 ## 0. Why a Stage 6
 
