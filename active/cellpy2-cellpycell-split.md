@@ -144,7 +144,8 @@ class SummaryExtra:
     options: dict  # the keyword arguments the user gave
 ```
 
-`add_soc`, `add_step_ir` and `add_energy_columns` record one of these on the cell. `update`,
+`add_soc`, `add_step_ir` and `add_energy_columns` record one of these on the cell, and so do
+`make_summary(calculate_ir=True)` and `make_summary(calculate_energy=True)`. `update`,
 `append_raw` and `refresh_after` remove the extra columns, do their work, and apply the list again.
 Counter resets already behave like this (`Data.counter_resets`). The curation recipe in Epic C needs
 the same "apply again after new rows" step, so this comes before C1.

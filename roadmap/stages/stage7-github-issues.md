@@ -60,7 +60,8 @@ reading and writing v8 directly. That does not need v10.
            ├─► cellpy-core: #312 core part, F1 ─► core release ─► F2
            └─► any time: M3 · X2 · #306 · #338 · #352 · #73 · #889
 
-b1 when S1–S8, C1, F2, #312 and H are merged. Then rc, then 2.5.0.
+b1 when B1, B2, S1–S6, C1, #312 and H are merged, and S7, S8 and F2 are merged or moved to 2.6.
+Then rc, then 2.5.0.
 ```
 
 Rules behind the order:
@@ -71,7 +72,8 @@ Rules behind the order:
 4. **cellpy-core first.** #312 and F1 can share one core release. Only the maintainer can publish it.
 5. **Optional items never hold b1.** At the freeze they are merged or moved to 2.6.
 
-If time runs short, cut in this order: M3, then F2, then S8, then S7. S1–S6 are the core of the release.
+If time runs short, cut in this order: M3, then F2, then S8, then S7. S1–S6, C1, #312 and H are the core of the release
+and are not cut without a new decision.
 
 ## 4. What 2.6 would then contain
 
@@ -212,6 +214,7 @@ Labels: `bug` · Depends on: S5
 >
 > - [ ] For each optional addition: add it, let the file grow, `update()`. The result equals a fresh load with the same addition.
 > - [ ] Links and uuid survive a full reload.
+> - [ ] `make_summary(calculate_ir=True)` and `make_summary(calculate_energy=True)` are remembered in the same way.
 > - [ ] A plain `make_summary()` still gives a plain summary, and forgets the additions.
 
 ### S7
