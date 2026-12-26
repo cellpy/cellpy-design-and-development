@@ -1,8 +1,8 @@
 # Splitting up `CellpyCell` (design for 2.5)
 
-**Date:** 2026-12-26 · **Status:** 🟠 draft, not confirmed. **Tree read:** jepegit/cellpy master
+**Date:** 2026-12-26 · **Status:** 🟢 approach confirmed 2026-12-26, not started. **Tree read:** jepegit/cellpy master
 `a173a219` (= `v2.4.0rc2`).
-**Order of the work and draft issues:** [stage7-github-issues.md](../roadmap/stages/stage7-github-issues.md).
+**Order of the work and issues:** [stage7-github-issues.md](../roadmap/stages/stage7-github-issues.md).
 **Tracking:** [jepegit/cellpy#1420](https://github.com/jepegit/cellpy/issues/1420), "Split of `CellpyCell`".
 
 ## 1. Summary
@@ -77,7 +77,8 @@ The current and voltage limits used to classify steps belong to the loader. They
 A reopened cell therefore uses the limits of the default instrument (`arbin_res`).
 
 For the PEC test file, `make_step_table()` on the reopened cell changes 4 of 8 steps from `rest` to
-`ocvrlx_up`, and the next `make_summary()` loses `ir_charge` and `ir_discharge`.
+`ocvrlx_up`. (An earlier version of this text also blamed this for missing IR columns after `make_summary()`.
+That has another cause: `find_ir=False` is the default and drops them on a fresh cell too, see jepegit/cellpy#1426.)
 `batch.recalc()` makes the same two calls on each cell it opens. The Neware and Maccor test
 files are not affected, because their limits are the same as the default ones.
 

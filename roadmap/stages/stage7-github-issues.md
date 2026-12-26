@@ -1,6 +1,6 @@
 # Stage 7 — cellpy 2.5: order of the work and draft issues
 
-**Date:** 2026-12-26 · **Status:** 🟠 draft, not confirmed. Nothing here is filed.
+**Date:** 2026-12-26 · **Status:** 🟢 scope and split confirmed by the maintainer 2026-12-26; issues filed (§6).
 **Tracking:** [jepegit/cellpy#1420](https://github.com/jepegit/cellpy/issues/1420), milestone `v.2.5`.
 **Design for the split:** [cellpy2-cellpycell-split.md](../../active/cellpy2-cellpycell-split.md).
 **Earlier plan for F, C, M3 and X:** [stage6-github-issues.md](stage6-github-issues.md).
@@ -84,19 +84,23 @@ for 2.6). X3 follows after 2027-07-26.
 
 | # | Question | Recommendation |
 |---|---|---|
-| 1 | Move v10 (F3) and saving of the curation recipe (C2) to 2.6? | Yes (§1, §2) |
-| 2 | Split with functions and thin methods, or with component objects such as `c.summaries`? | Functions (design §4) |
+| 1 | Move v10 (F3) and saving of the curation recipe (C2) to 2.6? | **Answered 2026-12-26: yes, both are 2.6** |
+| 2 | Split with functions and thin methods, or with component objects such as `c.summaries`? | **Answered 2026-12-26: functions and thin methods** |
 | 3 | Fix B1 and B2 in 2.4.0 or in 2.4.1? | **Answered 2026-12-26: 2.4.1** |
-| 4 | May #73 and #889 stay optional? Where is Vilde's GITT code, and may the code behind the Fredrik ICA paper be used? | Yes, optional |
-| 5 | File the issues in §6 as they stand? | Yes, after 1 and 2 are answered |
+| 4 | May #73 and #889 stay optional? Where is Vilde's GITT code, and may the code behind the Fredrik ICA paper be used? | Yes, optional (still open) |
+| 5 | File the issues in §6 as they stand? | **Answered 2026-12-26: yes, filed** |
 
 ---
 
-## 6. Draft issues
+## 6. Issues
+
+Filed 2026-12-26. The issues on GitHub are now the current text; what follows is the text as drafted.
 
 All go to `jepegit/cellpy`, milestone `v.2.5`, unless stated. Titles are in bold.
 
 ### B1
+
+Not filed as an issue. Fix: [jepegit/cellpy#1424](https://github.com/jepegit/cellpy/pull/1424)
 
 **`update()` and `append_raw()` fail after `add_step_ir()`, and a retry can skip rows**
 Labels: `bug`, `backport-2.3` · Milestone: 2.4.1 (to be created) · Depends on: nothing
@@ -131,6 +135,11 @@ Labels: `bug`, `backport-2.3` · Milestone: 2.4.1 (to be created) · Depends on:
 
 ### B2
 
+Not filed as an issue. Fix: [jepegit/cellpy#1426](https://github.com/jepegit/cellpy/pull/1426)
+
+Correction to the text below: the loss of `ir_charge` and `ir_discharge` has another cause. `make_summary()` has
+`find_ir=False` by default and drops them on a fresh cell too.
+
 **A reopened cell uses the default instrument's raw limits, so `make_step_table()` can change step types**
 Labels: `bug`, `backport-2.3` · Milestone: 2.4.1 (to be created) · Depends on: nothing
 
@@ -148,6 +157,8 @@ Labels: `bug`, `backport-2.3` · Milestone: 2.4.1 (to be created) · Depends on:
 
 ### S1
 
+Filed: [jepegit/cellpy#1428](https://github.com/jepegit/cellpy/issues/1428)
+
 **CellpyCell split 1: size guard, update tests, delete unused private methods**
 Labels: `code improvements` · Depends on: B1, B2
 
@@ -158,6 +169,8 @@ Labels: `code improvements` · Depends on: B1, B2
 > - [ ] Delete the 15 unused private methods and two unused attributes listed in the design, §7.
 
 ### S2
+
+Filed: [jepegit/cellpy#1429](https://github.com/jepegit/cellpy/issues/1429)
 
 **CellpyCell split 2: merge on native column names**
 Labels: `code improvements` · Depends on: S1
@@ -172,6 +185,8 @@ Labels: `code improvements` · Depends on: S1
 
 ### S3
 
+Filed: [jepegit/cellpy#1430](https://github.com/jepegit/cellpy/issues/1430)
+
 **CellpyCell split 3: move raw loading to `readers/raw_loading.py`**
 Labels: `code improvements` · Depends on: S1, #1288
 
@@ -182,6 +197,8 @@ Labels: `code improvements` · Depends on: S1, #1288
 > - [ ] Loader goldens and parity tests pass unedited.
 
 ### S4
+
+Filed: [jepegit/cellpy#1431](https://github.com/jepegit/cellpy/issues/1431)
 
 **CellpyCell split 4: move steps and summary to `step_tables.py` and `summaries.py`**
 Labels: `code improvements` · Depends on: S1
@@ -194,6 +211,8 @@ Labels: `code improvements` · Depends on: S1
 
 ### S5
 
+Filed: [jepegit/cellpy#1432](https://github.com/jepegit/cellpy/issues/1432)
+
 **CellpyCell split 5: move `update` and `append_raw` to `readers/updating.py`**
 Labels: `code improvements` · Depends on: S3, S4
 
@@ -202,6 +221,8 @@ Labels: `code improvements` · Depends on: S3, S4
 > - [ ] `test_cell_update.py`, `test_append_raw.py`, `test_incremental_*.py` and the streaming tests pass.
 
 ### S6
+
+Filed: [jepegit/cellpy#1433](https://github.com/jepegit/cellpy/issues/1433)
 
 **`update()` keeps SOC, energy and IR columns, external links and the test uuid**
 Labels: `bug` · Depends on: S5
@@ -219,6 +240,8 @@ Labels: `bug` · Depends on: S5
 
 ### S7
 
+Filed: [jepegit/cellpy#1434](https://github.com/jepegit/cellpy/issues/1434)
+
 **CellpyCell split 6: move queries, file handling and metadata**
 Labels: `code improvements`, `good first issue` · Depends on: S4
 
@@ -228,6 +251,8 @@ Labels: `code improvements`, `good first issue` · Depends on: S4
 
 ### S8
 
+Filed: [jepegit/cellpy#1435](https://github.com/jepegit/cellpy/issues/1435)
+
 **CellpyCell split 7: move `cellpy.get` to `readers/opening.py`**
 Labels: `code improvements` · Depends on: S3
 
@@ -236,6 +261,8 @@ Labels: `code improvements` · Depends on: S3
 > - [ ] cellpy-mcp's `search_api` still finds `get` and `CellpyCell.get_cap`.
 
 ### C1
+
+Filed: [jepegit/cellpy#1436](https://github.com/jepegit/cellpy/issues/1436)
 
 **Clean raw data without losing the original, in memory (#206, phase 1)**
 Labels: `new feature` · Depends on: S6
@@ -254,6 +281,8 @@ Labels: `new feature` · Depends on: S6
 
 ### F1 (cellpy-core)
 
+Filed: [cellpy/cellpy-core#164](https://github.com/cellpy/cellpy-core/issues/164)
+
 **Column headers that carry unit and dtype**
 Repo: `cellpy/cellpy-core` · Depends on: nothing
 
@@ -266,6 +295,8 @@ Repo: `cellpy/cellpy-core` · Depends on: nothing
 
 ### F2
 
+Filed: [jepegit/cellpy#1437](https://github.com/jepegit/cellpy/issues/1437)
+
 **`units_label()` and `c.schema` read units from the core headers**
 Labels: `code improvements` · Depends on: F1 and a core release
 
@@ -273,6 +304,8 @@ Labels: `code improvements` · Depends on: F1 and a core release
 > - [ ] Axis labels and exports are unchanged.
 
 ### 312-core (cellpy-core)
+
+Filed: [cellpy/cellpy-core#163](https://github.com/cellpy/cellpy-core/issues/163)
 
 **Split a combined CCCV step into two substeps, and fill `cv_share`**
 Repo: `cellpy/cellpy-core` · Depends on: nothing · Part of jepegit/cellpy#312
@@ -288,6 +321,8 @@ The cellpy part stays in #312: pass the option through `make_step_table` and `ce
 
 ### M3
 
+Filed: [jepegit/cellpy#1438](https://github.com/jepegit/cellpy/issues/1438)
+
 **Send a record to a metadata source on request**
 Labels: `new feature` · Depends on: nothing in cellpy · Also needs an issue in cellpy-connectors
 
@@ -300,6 +335,8 @@ Labels: `new feature` · Depends on: nothing in cellpy · Also needs an issue in
 
 ### X2
 
+Filed: [jepegit/cellpy#1439](https://github.com/jepegit/cellpy/issues/1439)
+
 **Decide the end of direct v8 (HDF5) reading and writing**
 Labels: `code improvements` · Depends on: nothing
 
@@ -309,6 +346,8 @@ Labels: `code improvements` · Depends on: nothing
 > - [ ] An entry in `DEPRECATIONS.md` with removal at X3. `cellpy convert` keeps reading v8.
 
 ### H
+
+Filed: [jepegit/cellpy#1440](https://github.com/jepegit/cellpy/issues/1440)
 
 **Remove the names due in 2.5**
 Labels: `code improvements` · Depends on: 2.4.0

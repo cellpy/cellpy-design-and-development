@@ -13,4 +13,4 @@ Point-in-time records of GitHub issues cut for each cellpy 2 stage.
 | 4 | 2.1 | ✅ shipped → v2.1.0 | [stage4-github-issues.md](stage4-github-issues.md) |
 | 5 | 2.2 | 🟡 partly done, never tagged — L, M read path, I4 shipped as `v2.1.x` patches; S1, I1, R1 closed 2026-12-04 (unreleased). J3 sends the rest of S/I/R plus #352 and CEL-21 to 2.3 (§13, 2026-12-05) | [stage5-github-issues.md](stage5-github-issues.md) |
 | 6 | 2.3 | 🟠 draft, not confirmed (§9 decisions 1–8, including P0 and the X1/F3 amendments). SPEED-30 F1 and X1 start after the 2.2.0 tag. Coupling-review items 1–8 are not this stage | [stage6-github-issues.md](stage6-github-issues.md) |
-| 7 | 2.5 | 🟠 draft, not confirmed: split of `CellpyCell`, order of the 2.5 work and draft issues (tracking jepegit/cellpy#1420) | [stage7-github-issues.md](stage7-github-issues.md) |
+| 7 | 2.5 | 🟢 confirmed, issues filed: split of `CellpyCell`, order of the 2.5 work (tracking jepegit/cellpy#1420) | [stage7-github-issues.md](stage7-github-issues.md) |
