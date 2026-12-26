@@ -86,9 +86,9 @@ for 2.6). X3 follows after 2027-07-26.
 |---|---|---|
 | 1 | Move v10 (F3) and saving of the curation recipe (C2) to 2.6? | Yes (§1, §2) |
 | 2 | Split with functions and thin methods, or with component objects such as `c.summaries`? | Functions (design §4) |
-| 3 | Fix B1 and B2 in 2.4.0, which means a new rc and seven more days, or in 2.4.1? | 2.4.1. Both bugs are in 2.3.1 too, so they do not make 2.4.0 worse |
+| 3 | Fix B1 and B2 in 2.4.0 or in 2.4.1? | **Answered 2026-12-26: 2.4.1** |
 | 4 | May #73 and #889 stay optional? Where is Vilde's GITT code, and may the code behind the Fredrik ICA paper be used? | Yes, optional |
-| 5 | File the issues in §6 as they stand? | Yes, after 1–3 are answered |
+| 5 | File the issues in §6 as they stand? | Yes, after 1 and 2 are answered |
 
 ---
 
@@ -99,7 +99,7 @@ All go to `jepegit/cellpy`, milestone `v.2.5`, unless stated. Titles are in bold
 ### B1
 
 **`update()` and `append_raw()` fail after `add_step_ir()`, and a retry can skip rows**
-Labels: `bug`, `backport-2.3` · Milestone: per question 3 · Depends on: nothing
+Labels: `bug`, `backport-2.3` · Milestone: 2.4.1 (to be created) · Depends on: nothing
 
 > After `c.add_step_ir()` or `make_summary(calculate_ir=True)`, an incremental `update()` and `append_raw()` raise
 > `polars.exceptions.ShapeError: unable to append to a DataFrame of width 68 with a DataFrame of width 64`.
@@ -132,7 +132,7 @@ Labels: `bug`, `backport-2.3` · Milestone: per question 3 · Depends on: nothin
 ### B2
 
 **A reopened cell uses the default instrument's raw limits, so `make_step_table()` can change step types**
-Labels: `bug`, `backport-2.3` · Milestone: per question 3 · Depends on: nothing
+Labels: `bug`, `backport-2.3` · Milestone: 2.4.1 (to be created) · Depends on: nothing
 
 > `set_instrument` puts the loader's limits on `c.raw_limits`, but `c.data.raw_limits` keeps the general defaults, and
 > that is what the `.cellpy` file stores. After reopening, `c.raw_limits` comes from `arbin_res`.

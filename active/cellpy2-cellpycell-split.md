@@ -115,7 +115,7 @@ The labels are those of the draft issues in the
 
 | Issue | Content | Size |
 |---|---|---|
-| B1, B2 | Fix bugs 1 and 2 with small changes before anything moves, so that they can be backported | S |
+| B1, B2 | Fix bugs 1 and 2 in 2.4.1, with small changes before anything moves, so that they can be backported | S |
 | S1 | Guard and clean-up: a test that fails when the class grows past a set number of code lines, lowered in every later step; tests of what `update` keeps; delete 15 private methods that nothing calls (§7) | S |
 | S2 | Merge on native column names, and move `_append` to `merger.py` | M |
 | S3 | `raw_loading.py`; it becomes the only writer of `loader`, `loader_class`, `tester` and `raw_limits` | M |
