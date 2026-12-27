@@ -10,6 +10,10 @@ Earlier revisions: §11 (2026-09-08), §12 (2026-09-26).
 Tracking [#783](https://github.com/jepegit/cellpy/issues/783); scope decisions in §9.
 Latest cellpy **v2.1.6** (2026-11-29) on **`cellpycore==0.2.6`**.
 
+> **Closed 2026-12-25.** #783 is closed. #312, #338, #306, #691 and #352 moved to 2.5
+> ([jepegit/cellpy#1420](https://github.com/jepegit/cellpy/issues/1420), [stage 7](stage7-github-issues.md)).
+> The text in this file is the record up to 2026-12-05.
+
 **Created issue map (2026-07-29):** tracking **#783** · label `cellpy2-stage5` · milestone
 `v.2.2`. **L** L1–L6 → #779/#780/**#164 (L3)**/#781/#782/#778 · **S** S1–S3 → #313/#312/#359 ·
 **I** I1–I4 → #270/#338/#306/#761 · **R** R1–R2 → #687/#691. Deferred: `v.2.3` milestone
