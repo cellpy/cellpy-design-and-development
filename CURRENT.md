@@ -47,7 +47,7 @@ plus S4 #888. #1254 is closed. The J3 carry-overs are now on `v.2.5`
 ## Working conventions (this Project, 2026-12-04)
 
 - **One pull request per item.** Do not bundle unrelated issues.
-- **Jan decides what is merged, and Jan releases.** Boxes are ticked on #1420. Cloud sessions can edit issues, and merge only when Jan says so; they cannot publish a GitHub release. A published GitHub release is what starts PyPI trusted publishing, in cellpy and in cellpy-core.
+- **Releases (Jan, 2026-12-27):** Claude does every step, including merging the release pull requests once CI is green and creating the GitHub release. Jan only gives the final approval in the PyPI workflow. Creating the release from a cloud session fails (403), so it is done with `gh` on Jan's PC. **Other pull requests** are merged only when Jan says so. Boxes are ticked on #1420. A published GitHub release is what starts PyPI trusted publishing, in cellpy and in cellpy-core.
 - **Models.** Until 2026-12-04, workers defaulted to Grok 4.7, and demanding work (multi-step code, releases, tricky debugging) used Opus 5.5. Other-model tokens are used up. **Only Auto is available.** Do not set a model override.
 
 ---
